@@ -277,6 +277,7 @@
     --font-weight-bold: 700;
     --tracking-tight: -.025em;
     --tracking-wide: .025em;
+    --tracking-wider: .05em;
     --tracking-widest: .1em;
     --leading-snug: 1.375;
     --leading-normal: 1.5;
@@ -1047,6 +1048,10 @@
 
   .ml-2 {
     margin-left: calc(var(--spacing) * 2);
+  }
+
+  .ml-3 {
+    margin-left: calc(var(--spacing) * 3);
   }
 
   .ml-4 {
@@ -2255,6 +2260,10 @@
     background-color: #f44;
   }
 
+  .bg-\[\#ff333318\] {
+    background-color: #ff333318;
+  }
+
   .bg-\[--color-bg\] {
     background-color: --color-bg;
   }
@@ -2740,6 +2749,10 @@
     font-size: .8rem;
   }
 
+  .text-\[2\.8rem\] {
+    font-size: 2.8rem;
+  }
+
   .text-\[3\.6rem\] {
     font-size: 3.6rem;
   }
@@ -2762,6 +2775,10 @@
 
   .text-\[12px\] {
     font-size: 12px;
+  }
+
+  .text-\[13px\] {
+    font-size: 13px;
   }
 
   .text-\[14px\] {
@@ -2847,9 +2864,19 @@
     letter-spacing: -.045em;
   }
 
+  .tracking-\[-\.055em\] {
+    --tw-tracking: -.055em;
+    letter-spacing: -.055em;
+  }
+
   .tracking-\[-\.065em\] {
     --tw-tracking: -.065em;
     letter-spacing: -.065em;
+  }
+
+  .tracking-\[\.13em\] {
+    --tw-tracking: .13em;
+    letter-spacing: .13em;
   }
 
   .tracking-\[\.14em\] {
@@ -2875,6 +2902,11 @@
   .tracking-wide {
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
+  }
+
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
   }
 
   .tracking-widest {
@@ -4184,6 +4216,10 @@
       margin-top: 0;
     }
 
+    .sm\:block {
+      display: block;
+    }
+
     .sm\:flex {
       display: flex;
     }
@@ -4255,6 +4291,10 @@
 
     .sm\:text-\[4\.5rem\] {
       font-size: 4.5rem;
+    }
+
+    .sm\:text-\[4rem\] {
+      font-size: 4rem;
     }
   }
 
@@ -4406,6 +4446,18 @@
       grid-template-columns: 1.05fr .95fr;
     }
 
+    .lg\:grid-cols-\[1\.15fr_\.85fr\] {
+      grid-template-columns: 1.15fr .85fr;
+    }
+
+    .lg\:gap-5 {
+      gap: calc(var(--spacing) * 5);
+    }
+
+    .lg\:gap-14 {
+      gap: calc(var(--spacing) * 14);
+    }
+
     .lg\:p-8 {
       padding: calc(var(--spacing) * 8);
     }
@@ -4422,8 +4474,16 @@
       padding-inline: calc(var(--spacing) * 14);
     }
 
+    .lg\:py-5 {
+      padding-block: calc(var(--spacing) * 5);
+    }
+
     .lg\:pt-28 {
       padding-top: calc(var(--spacing) * 28);
+    }
+
+    .lg\:pb-5 {
+      padding-bottom: calc(var(--spacing) * 5);
     }
 
     .lg\:pb-40 {
@@ -4436,6 +4496,14 @@
 
     .lg\:text-\[6\.6rem\] {
       font-size: 6.6rem;
+    }
+
+    .lg\:text-\[10px\] {
+      font-size: 10px;
+    }
+
+    .lg\:text-\[14px\] {
+      font-size: 14px;
     }
   }
 
