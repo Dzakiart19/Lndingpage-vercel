@@ -8,7 +8,7 @@ function Count() {
     const t = setInterval(() => setCount(n => n + (Math.random() > .45 ? 1 : -1)), 1800);
     return () => clearInterval(t);
   }, []);
-  return <span>{count.toLocaleString()}</span>;
+  return <span suppressHydrationWarning>{count.toLocaleString()}</span>;
 }
 
 const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
@@ -87,12 +87,27 @@ export default function Home() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#080000] flex flex-col">
 
+      {/* GIF Background */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="https://media.giphy.com/media/LmNy9OYM7hni2iHKeO/giphy.gif"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        style={{ zIndex: 0 }}
+      />
+      {/* Dark overlay agar teks tetap terbaca */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "linear-gradient(135deg, rgba(4,0,0,0.82) 0%, rgba(8,0,0,0.72) 50%, rgba(12,0,0,0.80) 100%)", zIndex: 1 }}
+      />
+
       {/* Grid bg */}
-      <div className="site-grid pointer-events-none absolute inset-0" />
+      <div className="site-grid pointer-events-none absolute inset-0" style={{ zIndex: 2 }} />
 
       {/* Glow blobs */}
-      <div className="pointer-events-none absolute left-[20%] top-[-160px] h-[560px] w-[560px] rounded-full bg-[#cc1111]/18 blur-[130px]" />
-      <div className="pointer-events-none absolute right-[-60px] bottom-[-60px] h-[400px] w-[400px] rounded-full bg-[#880000]/12 blur-[110px]" />
+      <div className="pointer-events-none absolute left-[20%] top-[-160px] h-[560px] w-[560px] rounded-full bg-[#cc1111]/18 blur-[130px]" style={{ zIndex: 2 }} />
+      <div className="pointer-events-none absolute right-[-60px] bottom-[-60px] h-[400px] w-[400px] rounded-full bg-[#880000]/12 blur-[110px]" style={{ zIndex: 2 }} />
 
       {/* Nav */}
       <nav className="relative z-20 flex items-center justify-between px-5 py-4 lg:px-12 lg:py-5">
