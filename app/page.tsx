@@ -72,11 +72,11 @@ export default function Home() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#07000f] flex flex-col">
 
-      {/* GIF Background */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="https://media.giphy.com/media/LwFIumL1KB78EulhCr/giphy.gif"
-        alt="" aria-hidden="true"
+      {/* Video Background */}
+      <video
+        src="https://cdn.pixabay.com/video/2024/05/29/214402_large.mp4"
+        autoPlay muted loop playsInline
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         style={{ zIndex: 0 }}
       />
