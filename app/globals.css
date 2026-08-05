@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #080000;
-  --foreground: #fff1f1;
-  --muted: #b39898;
-  --panel: rgba(28, 8, 8, .72);
-  --line: rgba(220, 40, 40, .18);
-  --red: #dc2626;
-  --red-bright: #ff4444;
-  --red-dim: #991b1b;
-  --green: #e87070;
+  --background: #07000f;
+  --foreground: #ede8ff;
+  --muted: #a890c0;
+  --panel: rgba(18, 4, 32, .74);
+  --line: rgba(157, 0, 255, .18);
+  --purple: #9d00ff;
+  --purple-bright: #c44dff;
+  --purple-dim: #5b0099;
+  --green: #c084fc;
 }
 
 @theme inline {
@@ -34,18 +34,18 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .18;
-  background-image: radial-gradient(rgba(220, 60, 60, .28) .7px, transparent .7px);
+  opacity: .16;
+  background-image: radial-gradient(rgba(180, 60, 255, .28) .7px, transparent .7px);
   background-size: 24px 24px;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
   z-index: 0;
 }
-::selection { background: rgba(220, 38, 38, .45); color: white; }
+::selection { background: rgba(157, 0, 255, .45); color: white; }
 ::-webkit-scrollbar { display: none; }
 .site-grid {
   background-image:
-    linear-gradient(rgba(200, 50, 50, .06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 50, 50, .06) 1px, transparent 1px);
+    linear-gradient(rgba(157, 0, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157, 0, 255, .07) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
 }
@@ -55,13 +55,13 @@ body::before {
   backdrop-filter: blur(20px);
 }
 .eyebrow {
-  color: #cc6666;
+  color: #b866ff;
   font: 600 10px/1 var(--font-geist-mono), monospace;
   letter-spacing: .2em;
   text-transform: uppercase;
 }
 .gradient-text {
-  background: linear-gradient(110deg, #fff0f0 10%, #ff8080 50%, #cc2222 100%);
+  background: linear-gradient(110deg, #f0e8ff 10%, #cc80ff 50%, #8800ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
