@@ -1,31 +1,163 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, Cloud, Globe2, LockKeyhole, Menu, Radio, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Cloud, Globe2, Radio, ShieldCheck, Zap } from "lucide-react";
+import { motion } from "framer-motion";
 
-const fade = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [.22, 1, .36, 1] as const } } };
-const plans = [
-  { name: "Signal", price: "$0", note: "for trying the network", features: ["10 GB private storage", "Stream in 1080p", "7 day link history"], action: "Start free" },
-  { name: "Relay", price: "$18", note: "for people who share often", features: ["2 TB private storage", "Original quality streaming", "Unlimited link history"], action: "Enter Relay", featured: true },
-  { name: "Vault", price: "$42", note: "for serious collections", features: ["8 TB private storage", "Custom access rooms", "Priority global routing"], action: "Open a Vault" },
-];
-function Count() { const [count, setCount] = useState(473); useEffect(() => { const timer = setInterval(() => setCount((n) => n + (Math.random() > .53 ? 1 : -1)), 2600); return () => clearInterval(timer); }, []); return <span>{count}</span>; }
-function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) { return <motion.div className={className} variants={fade} initial="hidden" whileInView="show" viewport={{ once: true, amount: .18 }}>{children}</motion.div>; }
+function Count() {
+  const [count, setCount] = useState(473);
+  useEffect(() => {
+    const t = setInterval(() => setCount(n => n + (Math.random() > .52 ? 1 : -1)), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return <span>{count}</span>;
+}
 
 export default function Home() {
-  const [menu, setMenu] = useState(false); const { scrollYProgress } = useScroll(); const y = useTransform(scrollYProgress, [0, .3], [0, 140]);
-  return <main className="relative min-h-[100dvh] overflow-hidden bg-[#0b0712]">
-    <div className="site-grid pointer-events-none absolute inset-0 h-[900px]" /><div className="pointer-events-none absolute left-[42%] top-[-180px] h-[620px] w-[620px] rounded-full bg-[#6d2bc9]/20 blur-[130px]" /><div className="pointer-events-none absolute right-[-160px] top-[600px] h-[420px] w-[420px] rounded-full bg-[#d32c76]/10 blur-[110px]" />
-    <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-7 lg:px-8"><a href="#" className="flex items-center gap-3 text-sm font-semibold tracking-tight"><span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#d2adff] to-[#6c30d5] text-[#180c29]"><Radio size={15} /></span>MEDIA<span className="text-[#ba8aff]">SHARE</span></a><div className="hidden items-center gap-8 text-[12px] text-[#a9a0bb] md:flex"><a href="#network">Network</a><a href="#signal">The signal</a><a href="#pricing">Access</a></div><div className="hidden items-center gap-5 md:flex"><span className="flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-[#86dcb0]"><span className="live-dot h-1.5 w-1.5 rounded-full bg-[#73e7b0]" />System live</span><a href="#pricing" className="rounded-full border border-[#aa7de044] px-4 py-2 text-[11px]">Get access <ArrowRight size={13} className="ml-2 inline" /></a></div><button aria-label="Toggle menu" onClick={() => setMenu(!menu)} className="text-[#c8b7df] md:hidden">{menu ? <X size={20} /> : <Menu size={20} />}</button></nav>
-    {menu && <div className="relative z-30 mx-6 flex flex-col gap-5 rounded-2xl border border-[#b078ef33] bg-[#170d26]/95 p-6 text-sm md:hidden"><a href="#network" onClick={() => setMenu(false)}>Network</a><a href="#signal" onClick={() => setMenu(false)}>The signal</a><a href="#pricing" onClick={() => setMenu(false)}>Access</a></div>}
-    <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-28 pt-20 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:pb-40 lg:pt-28"><motion.div style={{ y }} className="relative z-10"><div className="mb-7 flex items-center gap-3"><span className="eyebrow">Private media network / 04.26</span><span className="h-px w-10 bg-[#7746a9]" /></div><h1 className="max-w-3xl text-[3.8rem] font-semibold leading-[.94] tracking-[-.065em] sm:text-7xl lg:text-[6.6rem]">Your files.<br /><span className="gradient-text">Always in reach.</span></h1><p className="mt-8 max-w-md text-[15px] leading-7 text-[#aaa0ba]">A private, high-speed place for the things worth keeping close. Stream, share, and stay connected without the noise.</p><div className="mt-9 flex flex-wrap gap-3"><a href="#pricing" className="group rounded-full bg-gradient-to-r from-[#b276ff] to-[#7431d5] px-5 py-3 text-[12px] font-semibold text-white">Enter the network <ArrowRight size={14} className="ml-5 inline" /></a><a href="#signal" className="rounded-full border border-[#a276cc44] px-5 py-3 text-[12px]">See how it works</a></div><div className="mt-12 flex flex-wrap items-center gap-5 text-[10px] uppercase tracking-[.15em] text-[#777083]"><span className="flex items-center gap-2"><ShieldCheck size={14} className="text-[#9f6ee2]" />End-to-end private</span><span className="flex items-center gap-2"><Zap size={14} className="text-[#9f6ee2]" />High speed connection</span></div></motion.div>
-      <Reveal className="relative"><div className="glass relative overflow-hidden rounded-2xl p-5 shadow-2xl shadow-[#0008]"><div className="flex items-center justify-between border-b border-[#d1aaff12] pb-4"><span className="flex items-center gap-2 text-[11px]"><span className="live-dot h-2 w-2 rounded-full bg-[#73e7b0]" />Live network pulse</span><span className="font-mono text-[10px] text-[#6e6681]">MS / 9F2A</span></div><div className="py-8"><div className="mb-2 flex items-end justify-between"><span className="font-mono text-5xl"><Count /></span><span className="mb-1 text-[10px] uppercase tracking-[.14em] text-[#73e7b0]">people online</span></div><div className="h-1 overflow-hidden rounded-full bg-[#312344]"><motion.div initial={{ width: 0 }} animate={{ width: "72%" }} transition={{ duration: 1.4 }} className="h-full rounded-full bg-gradient-to-r from-[#6b2dcc] via-[#a15bff] to-[#d49eff]" /></div></div><div className="grid grid-cols-2 gap-3"><div className="rounded-xl border border-[#bf8fff19] bg-[#0c0815aa] p-4"><Cloud size={17} className="mb-8 text-[#b183ed]" /><div className="text-lg">84.7 TB</div><div className="mt-1 text-[10px] uppercase tracking-widest text-[#70677c]">in orbit</div></div><div className="rounded-xl border border-[#bf8fff19] bg-[#0c0815aa] p-4"><Globe2 size={17} className="mb-8 text-[#b183ed]" /><div className="text-lg">31 ms</div><div className="mt-1 text-[10px] uppercase tracking-widest text-[#70677c]">global latency</div></div></div></div><div className="absolute -bottom-5 -left-5 glass rounded-xl px-4 py-3 text-[10px]"><span className="mr-2 text-[#e87898]">LIVE UPDATE</span>New drop from Tokyo relay</div></Reveal></section>
-    <div className="section-rule mx-auto max-w-6xl" />
-    <section id="network" className="mx-auto max-w-6xl px-6 py-24 lg:px-8"><Reveal><div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr]"><div><span className="eyebrow">01 / The network</span><h2 className="mt-5 max-w-sm text-4xl font-medium tracking-[-.045em]">Built for the <span className="text-[#a773ed]">moment</span> you hit upload.</h2></div><p className="max-w-lg self-end text-sm leading-7 text-[#92889f]">No queues. No mystery status bars. MediaShare routes every byte through the nearest live relay, so your library feels less like storage and more like a room you can walk into.</p></div></Reveal><div className="mt-16 grid gap-4 md:grid-cols-3">{[[Zap, "No waiting room", "Optimized transfer lanes keep large files moving at the speed your connection can handle.", "2.4 GB / SEC PEAK"],[LockKeyhole, "Private by default", "Your rooms are yours. Share with a person, a crew, or nobody at all.", "AES-256 / ZERO TRACKING"],[Globe2, "Everywhere at once", "A distributed network of relays means your people get the same clean signal.", "18 RELAYS / 6 CONTINENTS"]].map(([Icon, title, copy, meta]) => <Reveal key={title as string}><div className="glass h-full rounded-xl p-6 transition hover:-translate-y-1 hover:border-[#b27aff66]"><Icon className="text-[#b87eff]" size={20} /><h3 className="mt-14 text-lg">{title as string}</h3><p className="mt-3 text-xs leading-6 text-[#8f859d]">{copy as string}</p><div className="mt-7 font-mono text-[10px] text-[#bf92fa]">{meta as string}</div></div></Reveal>)}</div></section>
-    <section id="signal" className="border-y border-[#b386e718] bg-[#120b1d]"><div className="mx-auto grid max-w-6xl gap-14 px-6 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-8"><Reveal><span className="eyebrow">02 / The signal</span><h2 className="mt-5 max-w-md text-4xl font-medium tracking-[-.05em]">You can feel when something is <span className="gradient-text">alive.</span></h2><p className="mt-6 max-w-sm text-sm leading-7 text-[#958b9f]">Presence is part of the product. See who is in the room, what just landed, and what is moving now.</p></Reveal><Reveal><div className="glass rounded-2xl p-6 lg:p-8"><div className="flex items-center justify-between"><div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-[#31204d] text-xs">MS</div><div><div className="text-sm">The backchannel</div><div className="mt-1 text-[10px] text-[#76dbaa]">● 7 people here now</div></div></div><span className="font-mono text-[10px] text-[#70657d]">LIVE / 03:17</span></div><div className="my-8 h-px bg-[#c29bfa14]" /><div className="space-y-5 text-xs text-[#d0c5dc]"><p>● Mina added <span className="text-[#bd8eff]">field-recordings.zip</span><small className="mt-1 block font-mono text-[9px] text-[#70677c]">Tokyo relay · 18 sec ago</small></p><p>● New room opened: <span className="text-[#bd8eff]">afterhours / 04</span><small className="mt-1 block font-mono text-[9px] text-[#70677c]">New York relay · 46 sec ago</small></p><p>● Leon is streaming <span className="text-[#bd8eff]">Mothlight — final.mov</span><small className="mt-1 block font-mono text-[9px] text-[#70677c]">Berlin relay · 2 min ago</small></p></div></div></Reveal></div></section>
-    <section className="mx-auto max-w-6xl px-6 py-24 lg:px-8"><Reveal><span className="eyebrow">03 / Proof of life</span><h2 className="mt-5 text-4xl font-medium">The numbers are <span className="text-[#a773ed]">real.</span></h2></Reveal><div className="mt-14 grid grid-cols-2 gap-y-10 md:grid-cols-4">{[["14,892","active members"],["2.8M","files shared"],["99.97%","network uptime"],["6,431","rooms opened"]].map(([n,l]) => <Reveal key={l}><div className="font-mono text-4xl tracking-[-.06em]">{n}<div className="mt-2 font-sans text-[10px] uppercase tracking-[.16em] text-[#80758c]">{l}</div></div></Reveal>)}</div></section>
-    <section id="pricing" className="border-t border-[#b386e718] bg-[#10091a]"><div className="mx-auto max-w-6xl px-6 py-24 lg:px-8"><Reveal><div className="text-center"><span className="eyebrow">04 / Choose your clearance</span><h2 className="mt-5 text-4xl font-medium">Your place on the <span className="gradient-text">inside.</span></h2></div></Reveal><div className="mt-14 grid gap-4 lg:grid-cols-3">{plans.map(p => <Reveal key={p.name}><div className={`flex h-full flex-col rounded-xl p-6 ${p.featured ? "border border-[#a86aff99] bg-[#211333]" : "glass"}`}>{p.featured && <div className="mb-5 text-[9px] uppercase tracking-[.14em] text-[#c894ff]">Most active</div>}<span className="eyebrow">{p.name}</span><div className="mt-8 text-4xl">{p.price}<span className="ml-2 text-xs text-[#85798e]">/ month</span></div><p className="mt-2 text-xs text-[#81768d]">{p.note}</p><div className="my-7 h-px bg-[#c29bfa17]" /><div className="space-y-4 text-xs">{p.features.map(f => <div key={f} className="flex items-center gap-3"><Check size={14} className="text-[#9d68e4]" />{f}</div>)}</div><a href="mailto:access@mediashare.network" className={`mt-9 flex items-center justify-between rounded-lg px-4 py-3 text-xs ${p.featured ? "bg-[#a767f4]" : "border border-[#b889e52b]"}`}>{p.action}<ArrowRight size={14} /></a></div></Reveal>)}</div></div></section>
-    <section className="mx-auto max-w-6xl px-6 py-24 lg:px-8"><Reveal><div className="rounded-2xl border border-[#b386e744] bg-gradient-to-br from-[#231137] to-[#11091b] px-7 py-14 text-center"><span className="eyebrow">The door is open</span><h2 className="mt-5 text-4xl font-medium sm:text-5xl">Keep the good stuff<br /><span className="gradient-text">close to your people.</span></h2><p className="mx-auto mt-6 max-w-md text-sm text-[#a096ac]">Your first room is waiting. No feeds. No ads. Just your signal, moving.</p><a href="mailto:access@mediashare.network" className="mt-8 inline-flex items-center gap-6 rounded-full bg-[#eee4fc] px-6 py-3 text-xs font-semibold text-[#28123c]">Request access <ArrowRight size={15} /></a></div></Reveal></section>
-    <footer className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-[#b386e718] px-6 py-8 text-[10px] uppercase tracking-[.15em] text-[#71677c] md:flex-row md:justify-between"><span className="font-semibold text-[#aca0bd]">MEDIA<span className="text-[#a66dec]">SHARE</span></span><span>Private media network · Est. 2024</span><span className="text-[#73e7b0]">● All systems operational</span></footer>
-  </main>;
+  return (
+    <main className="relative h-screen w-screen overflow-hidden bg-[#080000] flex flex-col">
+
+      {/* Grid bg */}
+      <div className="site-grid pointer-events-none absolute inset-0" />
+
+      {/* Red glow blobs */}
+      <div className="pointer-events-none absolute left-[30%] top-[-140px] h-[500px] w-[500px] rounded-full bg-[#dc2626]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute right-[-80px] bottom-[-80px] h-[360px] w-[360px] rounded-full bg-[#991b1b]/10 blur-[100px]" />
+
+      {/* Nav */}
+      <nav className="relative z-20 flex items-center justify-between px-8 py-5 lg:px-12">
+        <a href="#" className="flex items-center gap-3 text-sm font-semibold tracking-tight">
+          <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#ff6060] to-[#991b1b] text-white">
+            <Radio size={14} />
+          </span>
+          MEDIA<span className="text-[#ff4444]">SHARE</span>
+        </a>
+        <div className="hidden items-center gap-8 text-[12px] text-[#a08080] md:flex">
+          <span className="text-[#9e6060]">Network</span>
+          <span className="text-[#9e6060]">Signal</span>
+          <span className="text-[#9e6060]">Access</span>
+        </div>
+        <div className="flex items-center gap-5">
+          <span className="flex items-center gap-2 text-[10px] uppercase tracking-[.16em] text-[#e07070]">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#ff4444]" />
+            System live
+          </span>
+          <a href="#" className="rounded-full border border-[#cc333344] px-4 py-2 text-[11px] text-[#ffcccc] hover:border-[#cc3333aa] transition-colors">
+            Get access <ArrowRight size={12} className="ml-1 inline" />
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero — fills remaining height */}
+      <section className="relative z-10 flex flex-1 items-center px-8 lg:px-12">
+        <div className="grid w-full max-w-none items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+
+          {/* Left: headline */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: .7, ease: [.22, 1, .36, 1] }}
+          >
+            <div className="mb-6 flex items-center gap-3">
+              <span className="eyebrow">Private media network / 04.26</span>
+              <span className="h-px w-8 bg-[#7a2222]" />
+            </div>
+
+            <h1 className="text-[3.6rem] font-semibold leading-[.92] tracking-[-.06em] sm:text-[4.5rem] lg:text-[5.8rem]">
+              Your files.<br />
+              <span className="gradient-text">Always in reach.</span>
+            </h1>
+
+            <p className="mt-7 max-w-md text-[14px] leading-7 text-[#aa9090]">
+              A private, high-speed place for the things worth keeping close.
+              Stream, share, and stay connected without the noise.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#" className="group rounded-full bg-gradient-to-r from-[#ff4444] to-[#991b1b] px-5 py-3 text-[12px] font-semibold text-white hover:opacity-90 transition-opacity">
+                Enter the network <ArrowRight size={13} className="ml-4 inline" />
+              </a>
+              <a href="#" className="rounded-full border border-[#cc333333] px-5 py-3 text-[12px] text-[#ffcccc] hover:border-[#cc3333aa] transition-colors">
+                See how it works
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[.15em] text-[#6e5555]">
+              <span className="flex items-center gap-2">
+                <ShieldCheck size={13} className="text-[#cc4444]" />
+                End-to-end private
+              </span>
+              <span className="flex items-center gap-2">
+                <Zap size={13} className="text-[#cc4444]" />
+                High speed connection
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Right: live pulse card */}
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: .75, delay: .15, ease: [.22, 1, .36, 1] }}
+            className="relative"
+          >
+            <div className="glass relative overflow-hidden rounded-2xl p-5 shadow-2xl shadow-[#0009]">
+              {/* Card header */}
+              <div className="flex items-center justify-between border-b border-[#ff333312] pb-4">
+                <span className="flex items-center gap-2 text-[11px] text-[#cc8888]">
+                  <span className="live-dot h-2 w-2 rounded-full bg-[#ff4444]" />
+                  Live network pulse
+                </span>
+                <span className="font-mono text-[10px] text-[#6e4444]">MS / 9F2A</span>
+              </div>
+
+              {/* Counter */}
+              <div className="py-7">
+                <div className="mb-3 flex items-end justify-between">
+                  <span className="font-mono text-5xl tracking-tight">
+                    <Count />
+                  </span>
+                  <span className="mb-1 text-[10px] uppercase tracking-[.14em] text-[#ff7070]">people online</span>
+                </div>
+                <div className="h-1 overflow-hidden rounded-full bg-[#2a0808]">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: "72%" }}
+                    transition={{ duration: 1.5, delay: .4 }}
+                    className="h-full rounded-full bg-gradient-to-r from-[#7a1515] via-[#dd3333] to-[#ff7070]"
+                  />
+                </div>
+              </div>
+
+              {/* Stats */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-[#ff222219] bg-[#100404aa] p-4">
+                  <Cloud size={16} className="mb-6 text-[#cc5555]" />
+                  <div className="text-lg text-[#ffe0e0]">84.7 TB</div>
+                  <div className="mt-1 text-[10px] uppercase tracking-widest text-[#6e4444]">in orbit</div>
+                </div>
+                <div className="rounded-xl border border-[#ff222219] bg-[#100404aa] p-4">
+                  <Globe2 size={16} className="mb-6 text-[#cc5555]" />
+                  <div className="text-lg text-[#ffe0e0]">31 ms</div>
+                  <div className="mt-1 text-[10px] uppercase tracking-widest text-[#6e4444]">global latency</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Live update toast */}
+            <div className="absolute -bottom-4 -left-4 glass rounded-xl px-4 py-3 text-[10px]">
+              <span className="mr-2 font-semibold text-[#ff4444]">LIVE UPDATE</span>
+              <span className="text-[#cc9999]">New drop from Tokyo relay</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer strip */}
+      <footer className="relative z-20 flex items-center justify-between px-8 pb-5 pt-2 text-[10px] uppercase tracking-[.15em] text-[#5a3535] lg:px-12">
+        <span className="font-semibold text-[#aa6666]">MEDIA<span className="text-[#ff4444]">SHARE</span></span>
+        <span>High Speed Connection · Secure Portal</span>
+        <span className="text-[#ff5555]">● All systems operational</span>
+      </footer>
+    </main>
+  );
 }
