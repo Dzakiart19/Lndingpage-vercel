@@ -21,7 +21,7 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 "use client";
 ;
 ;
-const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
+const AD_URL = "https://www.effectivecpmnetwork.com/vtbkhxvj?key=ff14b5fa0bc30a4aad4f8edbc5042307";
 /* ─── Fake data ─────────────────────────────────────────── */ const COMMENTS = [
     {
         user: "sarah_kv",
