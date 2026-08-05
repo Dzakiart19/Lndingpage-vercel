@@ -12,9 +12,35 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const baseUrl = process.env.REPLIT_DOMAINS
+  ? `https://${process.env.REPLIT_DOMAINS.split(",")[0]}`
+  : "http://localhost:5000";
+
 export const metadata: Metadata = {
-  title: "PRIVVAULT — Exclusive. Uncensored. Private.",
-  description: "Premium private content platform. Direct access, no hidden fees, no delays.",
+  metadataBase: new URL(baseUrl),
+  title: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+  description: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+  openGraph: {
+    title: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+    description: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+    url: baseUrl,
+    siteName: "PRIVVAULT",
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "PRIVVAULT — Private Live Stream",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+    description: "💋 LIVE ON A PRIVATE SITE 🔥 FREE AND FUN 👀 JOIN NOW",
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
