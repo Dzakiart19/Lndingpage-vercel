@@ -270,7 +270,7 @@ export default function Home() {
       <section className="relative z-10 flex flex-1 min-h-0 items-center justify-center px-4">
         <div className="w-full max-w-4xl flex items-center justify-center gap-8">
 
-          {/* LEFT — Comments (hidden on small screens) */}
+          {/* LEFT — Comments (desktop only) */}
           <div className="hidden lg:flex flex-col justify-end h-[440px] w-64 pb-4">
             <CommentFeed />
           </div>
@@ -280,16 +280,22 @@ export default function Home() {
             <LiveCard />
           </div>
 
-          {/* RIGHT — Reactions (hidden on small screens) */}
+          {/* RIGHT — Reactions (desktop only) */}
           <div className="hidden lg:flex flex-col justify-end h-[440px] w-20 pb-4">
             <FloatingReactions />
           </div>
         </div>
       </section>
 
-      {/* Mobile comments — shown below card on small screens */}
-      <div className="relative z-20 lg:hidden px-4 pb-3 max-h-32 overflow-hidden">
+      {/* ── MOBILE ONLY: chat overlay bottom-left, like TikTok/IG Live ── */}
+      <div className="lg:hidden absolute bottom-10 left-0 z-20 px-3 pb-1"
+        style={{ width: "78vw", maxWidth: 300 }}>
         <CommentFeed />
+      </div>
+
+      {/* ── MOBILE ONLY: reactions overlay bottom-right ── */}
+      <div className="lg:hidden absolute bottom-12 right-3 z-20">
+        <FloatingReactions />
       </div>
 
       {/* Footer */}

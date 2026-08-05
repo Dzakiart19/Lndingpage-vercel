@@ -1374,6 +1374,14 @@
     bottom: var(--spacing);
   }
 
+  .bottom-10 {
+    bottom: calc(var(--spacing) * 10);
+  }
+
+  .bottom-12 {
+    bottom: calc(var(--spacing) * 12);
+  }
+
   .-left-12 {
     left: calc(var(--spacing) * -12);
   }
