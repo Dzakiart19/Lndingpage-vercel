@@ -151,90 +151,90 @@ function LiveCard() {
   }, []);
 
   return (
-    <div className="glass fade-in rounded-3xl overflow-hidden w-full max-w-[340px] mx-auto shadow-2xl shadow-black/60">
+    <div className="card-panel fade-in rounded-2xl overflow-hidden w-full max-w-[340px] mx-auto shadow-2xl shadow-black/60">
 
       {/* Top bar */}
-      <div className="flex items-center justify-between px-5 pt-5 pb-3">
+      <div className="flex items-center justify-between px-6 pt-6 pb-4">
         <div className="flex items-center gap-2">
-          <span className="live-dot h-2.5 w-2.5 rounded-full bg-[#ff3b3b] shadow-[0_0_6px_#ff3b3b]" />
-          <span className="text-[11px] font-bold tracking-widest text-white uppercase">Live</span>
+          <span className="live-dot h-[7px] w-[7px] rounded-full bg-[#ff3b3b]" />
+          <span className="text-[10px] font-semibold tracking-[0.2em] text-white/85 uppercase">Live</span>
         </div>
-        <div className="flex items-center gap-2">
-          <Eye size={11} className="text-[#00aff0]" />
-          <span className="font-mono text-[11px] text-white font-semibold"><ViewerCount /></span>
-          <span className="rounded px-1.5 py-0.5 text-[9px] font-black tracking-widest text-white bg-[#00aff0]">HD</span>
+        <div className="flex items-center gap-2.5">
+          <span className="flex items-center gap-1 text-white/40">
+            <Eye size={11} strokeWidth={1.75} />
+          </span>
+          <span className="font-mono text-[11px] text-white/70 tabular-nums"><ViewerCount /></span>
+          <span className="rounded-[3px] border border-white/15 px-1.5 py-[1px] text-[9px] font-medium tracking-[0.15em] text-white/55">HD</span>
         </div>
       </div>
 
-      {/* Spinner */}
-      <div className="flex items-center justify-center py-5">
-        <div className="relative h-16 w-16">
-          {/* Track */}
-          <div className="absolute inset-0 rounded-full border-[3px] border-white/10" />
-          {/* Arc */}
-          <div className={`absolute inset-0 rounded-full border-[3px] border-transparent spinner
-            ${ready ? "border-t-[#00aff0] border-r-[#00aff0]" : "border-t-[#00aff0]"}`}
+      {/* Minimal ring loader */}
+      <div className="flex items-center justify-center py-6">
+        <div className="relative h-11 w-11">
+          <div className="absolute inset-0 rounded-full border border-white/10" />
+          <div className={`absolute inset-0 rounded-full border border-transparent spinner-thin
+            ${ready ? "border-t-[#cbb989]" : "border-t-[#cbb989]/80"}`}
           />
-          {/* Center dot */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`h-2 w-2 rounded-full transition-colors duration-500 ${ready ? "bg-[#00aff0]" : "bg-white/40"}`} />
+            <div className={`h-1 w-1 rounded-full transition-colors duration-500 ${ready ? "bg-[#cbb989]" : "bg-white/30"}`} />
           </div>
         </div>
       </div>
 
       {/* Status text */}
-      <div className="text-center px-6 pb-1">
-        <p className="text-[15px] font-semibold text-white tracking-tight">
+      <div className="text-center px-8 pb-1">
+        <p className="text-[14px] font-medium text-white/90 tracking-tight">
           {ready ? "Entering stream…" : STATUS_STEPS[step]}
         </p>
-        <p className="mt-1 text-[11px] text-white/50">
-          {ready ? "Stream loaded · Redirecting now" : "Secure · Private · Encrypted"}
+        <p className="mt-1.5 text-[10px] text-white/35 tracking-[0.1em] uppercase">
+          {ready ? "Stream loaded · Redirecting" : "Secure · Private · Encrypted"}
         </p>
       </div>
 
-      {/* Progress bar */}
-      <div className="px-6 mt-4">
-        <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
+      {/* Progress line — thin, no glow */}
+      <div className="px-8 mt-5">
+        <div className="h-px w-full bg-white/10 overflow-hidden">
           <div
-            className="h-full rounded-full progress-glow bg-gradient-to-r from-[#0077aa] to-[#00ccff] transition-all duration-75 ease-linear"
+            className="h-full bg-[#cbb989] transition-all duration-75 ease-linear"
             style={{ width: `${pct}%` }}
           />
         </div>
-        <p className="mt-2 text-center text-[10px] text-white/35 tracking-wide">
-          {ready ? "100% · Loaded" : `${Math.round(pct)}% · Loading stream`}
+        <p className="mt-2.5 text-center text-[9px] text-white/30 tracking-[0.15em]">
+          {ready ? "100% LOADED" : `${Math.round(pct)}% LOADING`}
         </p>
       </div>
 
       {/* Divider */}
-      <div className="mx-5 mt-4 border-t border-white/8" />
+      <div className="mx-6 mt-5 border-t border-white/[0.06]" />
 
       {/* Room info */}
-      <div className="flex items-center justify-between px-5 py-3.5">
+      <div className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#00aff0] to-[#0066aa] flex items-center justify-center shadow-md">
-            <Lock size={14} className="text-white" />
+          <div className="h-8 w-8 rounded-full border border-[#cbb989]/30 flex items-center justify-center">
+            <Lock size={12} strokeWidth={1.75} className="text-[#cbb989]" />
           </div>
           <div>
-            <p className="text-[13px] font-semibold text-white leading-tight">Private Room 🔒</p>
-            <p className="text-[10px] text-white/50 mt-0.5">Exclusive Content · Members Only</p>
+            <p className="text-[12px] font-medium text-white/85 leading-tight tracking-tight">Private Room</p>
+            <p className="text-[10px] text-white/35 mt-0.5 tracking-tight">Exclusive · Members Only</p>
           </div>
         </div>
-        <Shield size={14} className="text-[#00aff0]" />
+        <Shield size={13} strokeWidth={1.75} className="text-white/25" />
       </div>
 
-      {/* Join button */}
-      <div className="px-5 pb-5">
+      {/* Join button — quiet, bordered, no gradient */}
+      <div className="px-6 pb-6">
         <a
           href={AD_URL}
-          className="flex w-full items-center justify-between rounded-2xl bg-gradient-to-r from-[#00aff0] to-[#0077aa] px-5 py-3.5 text-[13px] font-bold text-white hover:opacity-90 transition-opacity"
+          className="group flex w-full items-center justify-between rounded-lg border border-[#cbb989]/40 bg-white/[0.02] px-5 py-3.5
+            text-[11px] font-semibold tracking-[0.12em] uppercase text-[#e6d9b8] transition-colors hover:bg-[#cbb989]/10"
         >
-          <span className="flex items-center gap-2">
-            <Wifi size={13} />
-            {ready ? "Enter Stream Now" : "Joining broadcast…"}
+          <span className="flex items-center gap-2.5">
+            <Wifi size={13} strokeWidth={1.75} />
+            {ready ? "Enter Stream" : "Joining broadcast…"}
           </span>
-          <ArrowRight size={14} />
+          <ArrowRight size={14} strokeWidth={1.75} className="transition-transform group-hover:translate-x-0.5" />
         </a>
-        <p className="mt-2.5 text-center text-[9px] text-white/30 tracking-wide uppercase">
+        <p className="mt-3 text-center text-[9px] text-white/25 tracking-[0.15em] uppercase">
           Free Access · No Registration · 18+ Only
         </p>
       </div>

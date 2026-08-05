@@ -34,9 +34,17 @@ body {
   backdrop-filter: blur(24px);
 }
 
+/* Elegant minimalist card panel — quiet dark surface, faint neutral border */
+.card-panel {
+  background: rgba(8, 12, 18, .82);
+  border: 1px solid rgba(255, 255, 255, .07);
+  backdrop-filter: blur(28px);
+}
+
 /* Spinner arc */
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner { animation: spin 0.9s linear infinite; }
+.spinner-thin { animation: spin 1.3s linear infinite; }
 
 /* Progress bar fill */
 @keyframes pulse { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
