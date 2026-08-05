@@ -11,10 +11,15 @@ function Count() {
   return <span>{count.toLocaleString()}</span>;
 }
 
+const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
+
 function Redirect() {
-  const [sec, setSec] = useState(5);
+  const [sec, setSec] = useState(3);
   useEffect(() => {
-    if (sec === 0) return;
+    if (sec <= 0) {
+      window.location.href = AD_URL;
+      return;
+    }
     const t = setTimeout(() => setSec(s => s - 1), 1000);
     return () => clearTimeout(t);
   }, [sec]);
@@ -88,7 +93,7 @@ export default function Home() {
               </div>
             </div>
 
-            <a href="#" className="w-full rounded-xl bg-gradient-to-r from-[#dd2222] to-[#880000] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-3">
+            <a href={AD_URL} className="w-full rounded-xl bg-gradient-to-r from-[#dd2222] to-[#880000] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-3">
               Enter Now — Free Access
               <ArrowRight size={14} />
             </a>

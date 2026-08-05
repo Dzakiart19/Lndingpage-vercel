@@ -3845,6 +3845,10 @@
       display: flex;
     }
 
+    .sm\:inline-flex {
+      display: inline-flex;
+    }
+
     .sm\:max-w-sm {
       max-width: var(--container-sm);
     }
