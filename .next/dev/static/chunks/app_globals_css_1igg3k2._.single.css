@@ -1531,6 +1531,10 @@
     margin-inline: calc(var(--spacing) * 4);
   }
 
+  .mx-5 {
+    margin-inline: calc(var(--spacing) * 5);
+  }
+
   .mx-auto {
     margin-inline: auto;
   }
@@ -1577,6 +1581,10 @@
 
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
+  }
+
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
   }
 
   .mt-3 {
@@ -1924,6 +1932,10 @@
     height: calc(var(--spacing) * 32);
   }
 
+  .h-36 {
+    height: calc(var(--spacing) * 36);
+  }
+
   .h-40 {
     height: calc(var(--spacing) * 40);
   }
@@ -1948,8 +1960,16 @@
     height: 1px;
   }
 
+  .h-\[3px\] {
+    height: 3px;
+  }
+
   .h-\[400px\] {
     height: 400px;
+  }
+
+  .h-\[440px\] {
+    height: 440px;
   }
 
   .h-\[560px\] {
@@ -1994,6 +2014,10 @@
 
   .max-h-\(--radix-select-content-available-height\) {
     max-height: var(--radix-select-content-available-height);
+  }
+
+  .max-h-32 {
+    max-height: calc(var(--spacing) * 32);
   }
 
   .max-h-72 {
@@ -2164,6 +2188,10 @@
     width: calc(var(--spacing) * 16);
   }
 
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+
   .w-24 {
     width: calc(var(--spacing) * 24);
   }
@@ -2268,8 +2296,20 @@
     max-width: var(--container-3xl);
   }
 
+  .max-w-4xl {
+    max-width: var(--container-4xl);
+  }
+
   .max-w-5xl {
     max-width: var(--container-5xl);
+  }
+
+  .max-w-\[210px\] {
+    max-width: 210px;
+  }
+
+  .max-w-\[340px\] {
+    max-width: 340px;
   }
 
   .max-w-\[var\(--skeleton-width\)\] {
@@ -2380,7 +2420,15 @@
     flex: none;
   }
 
-  .flex-shrink, .shrink {
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+
+  .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+
+  .shrink {
     flex-shrink: 1;
   }
 
@@ -3256,6 +3304,10 @@
     border-radius: var(--radius-2xl);
   }
 
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+
   .rounded-\[2px\] {
     border-radius: 2px;
   }
@@ -3401,6 +3453,11 @@
     border-width: 1.5px;
   }
 
+  .border-\[3px\] {
+    border-style: var(--tw-border-style);
+    border-width: 3px;
+  }
+
   .border-x {
     border-inline-style: var(--tw-border-style);
     border-inline-width: 1px;
@@ -3497,18 +3554,6 @@
     border-color: #00aff033;
   }
 
-  .border-\[\#9900ff15\] {
-    border-color: #9900ff15;
-  }
-
-  .border-\[\#9900ff33\] {
-    border-color: #90f3;
-  }
-
-  .border-\[\#9922ff33\] {
-    border-color: #92f3;
-  }
-
   .border-\[--color-border\] {
     border-color: --color-border;
   }
@@ -3529,8 +3574,36 @@
     border-color: #0000;
   }
 
+  .border-white\/8 {
+    border-color: #ffffff14;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/8 {
+      border-color: color-mix(in oklab, var(--color-white) 8%, transparent);
+    }
+  }
+
+  .border-white\/10 {
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/10 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .border-t-\[\#00aff0\] {
+    border-top-color: #00aff0;
+  }
+
   .border-t-transparent {
     border-top-color: #0000;
+  }
+
+  .border-r-\[\#00aff0\] {
+    border-right-color: #00aff0;
   }
 
   .border-l-transparent {
@@ -3562,10 +3635,6 @@
     background-color: #001a2a;
   }
 
-  .bg-\[\#1a002a\] {
-    background-color: #1a002a;
-  }
-
   .bg-\[\#060d14\] {
     background-color: #060d14;
   }
@@ -3587,38 +3656,12 @@
     background-color: #04121eaa;
   }
 
-  .bg-\[\#07000f\] {
-    background-color: #07000f;
-  }
-
-  .bg-\[\#8800cc\]\/14 {
-    background-color: #8800cc24;
-    background-color: lab(36.249% 67.6423 -71.437 / .14);
-  }
-
-  .bg-\[\#11002aaa\] {
-    background-color: #11002aaa;
-  }
-
-  .bg-\[\#110022\] {
-    background-color: #102;
-  }
-
-  .bg-\[\#150020\] {
-    background-color: #150020;
-  }
-
-  .bg-\[\#550088\]\/10 {
-    background-color: #5500881a;
-    background-color: lab(21.9936% 49.511 -54.2362 / .1);
-  }
-
   .bg-\[\#F26207\] {
     background-color: #f26207;
   }
 
-  .bg-\[\#aa33ff\] {
-    background-color: #a3f;
+  .bg-\[\#ff3b3b\] {
+    background-color: #ff3b3b;
   }
 
   .bg-\[--color-bg\] {
@@ -3727,6 +3770,26 @@
     background-color: var(--color-white);
   }
 
+  .bg-white\/10 {
+    background-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/10 {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .bg-white\/40 {
+    background-color: #fff6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/40 {
+      background-color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+
   .-bg-conic, .bg-conic {
     --tw-gradient-position: in oklab;
     background-image: conic-gradient(var(--tw-gradient-stops));
@@ -3765,28 +3828,13 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
+  .from-\[\#0077aa\] {
+    --tw-gradient-from: #07a;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
   .from-\[\#004466\] {
     --tw-gradient-from: #046;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .from-\[\#7700cc\] {
-    --tw-gradient-from: #70c;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .from-\[\#8822dd\] {
-    --tw-gradient-from: #82d;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .from-\[\#440066\] {
-    --tw-gradient-from: #406;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .from-\[\#cc44ff\] {
-    --tw-gradient-from: #c4f;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -3801,14 +3849,13 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
 
-  .via-\[\#8822cc\] {
-    --tw-gradient-via: #82c;
-    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-via-stops);
-  }
-
   .to-\[\#00ccff\] {
     --tw-gradient-to: #0cf;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-\[\#0066aa\] {
+    --tw-gradient-to: #06a;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -3824,26 +3871,6 @@
 
   .to-\[\#006688\] {
     --tw-gradient-to: #068;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .to-\[\#7700cc\] {
-    --tw-gradient-to: #70c;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .to-\[\#440077\] {
-    --tw-gradient-to: #407;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .to-\[\#550088\] {
-    --tw-gradient-to: #508;
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-
-  .to-\[\#cc55ff\] {
-    --tw-gradient-to: #c5f;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -4472,6 +4499,10 @@
     padding-top: calc(var(--spacing) * 4);
   }
 
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
+  }
+
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
@@ -4504,6 +4535,10 @@
     padding-right: calc(var(--spacing) * 8);
   }
 
+  .pb-1 {
+    padding-bottom: var(--spacing);
+  }
+
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
   }
@@ -4514,6 +4549,10 @@
 
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
+  }
+
+  .pb-5 {
+    padding-bottom: calc(var(--spacing) * 5);
   }
 
   .pb-8 {
@@ -4662,6 +4701,11 @@
     line-height: var(--leading-relaxed);
   }
 
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -4707,6 +4751,10 @@
     font-size: 14px;
   }
 
+  .text-\[15px\] {
+    font-size: 15px;
+  }
+
   .text-\[80px\] {
     font-size: 80px;
   }
@@ -4744,6 +4792,11 @@
   .leading-snug {
     --tw-leading: var(--leading-snug);
     line-height: var(--leading-snug);
+  }
+
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
   }
 
   .font-black {
@@ -4974,14 +5027,6 @@
     color: #0cf;
   }
 
-  .text-\[\#3a2255\] {
-    color: #3a2255;
-  }
-
-  .text-\[\#4a2266\] {
-    color: #4a2266;
-  }
-
   .text-\[\#7aaabb\] {
     color: #7aaabb;
   }
@@ -5022,96 +5067,12 @@
     color: #068;
   }
 
-  .text-\[\#9922bb\] {
-    color: #92b;
-  }
-
-  .text-\[\#9944bb\] {
-    color: #94b;
-  }
-
-  .text-\[\#442266\] {
-    color: #426;
-  }
-
-  .text-\[\#552299\] {
-    color: #529;
-  }
-
-  .text-\[\#553377\] {
-    color: #537;
-  }
-
-  .text-\[\#772299\] {
-    color: #729;
-  }
-
-  .text-\[\#774499\] {
-    color: #749;
-  }
-
-  .text-\[\#aa33ff\] {
-    color: #a3f;
-  }
-
-  .text-\[\#aa44cc\] {
-    color: #a4c;
-  }
-
-  .text-\[\#aa44ff\] {
-    color: #a4f;
-  }
-
-  .text-\[\#aa88cc\] {
-    color: #a8c;
-  }
-
   .text-\[\#aaddee\] {
     color: #ade;
   }
 
-  .text-\[\#bb44ff\] {
-    color: #b4f;
-  }
-
-  .text-\[\#bb55ee\] {
-    color: #b5e;
-  }
-
-  .text-\[\#bb66ff\] {
-    color: #b6f;
-  }
-
-  .text-\[\#bb77ee\] {
-    color: #b7e;
-  }
-
-  .text-\[\#cc55ff\] {
-    color: #c5f;
-  }
-
-  .text-\[\#cc66ff\] {
-    color: #c6f;
-  }
-
-  .text-\[\#cc88ff\] {
-    color: #c8f;
-  }
-
-  .text-\[\#ddbbff\] {
-    color: #dbf;
-  }
-
   .text-\[\#e8f8ff\] {
     color: #e8f8ff;
-  }
-
-  .text-\[\#ece0ff\] {
-    color: #ece0ff;
-  }
-
-  .text-\[\#f0e8ff\] {
-    color: #f0e8ff;
   }
 
   .text-amber-200 {
@@ -5196,6 +5157,26 @@
     color: var(--color-white);
   }
 
+  .text-white\/30 {
+    color: #ffffff4d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/30 {
+      color: color-mix(in oklab, var(--color-white) 30%, transparent);
+    }
+  }
+
+  .text-white\/35 {
+    color: #ffffff59;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/35 {
+      color: color-mix(in oklab, var(--color-white) 35%, transparent);
+    }
+  }
+
   .text-white\/40 {
     color: #fff6;
   }
@@ -5203,6 +5184,26 @@
   @supports (color: color-mix(in lab, red, red)) {
     .text-white\/40 {
       color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
+
+  .text-white\/50 {
+    color: #ffffff80;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/50 {
+      color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
+
+  .text-white\/75 {
+    color: #ffffffbf;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/75 {
+      color: color-mix(in oklab, var(--color-white) 75%, transparent);
     }
   }
 
@@ -5464,6 +5465,16 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-\[0_0_5px_\#ff3b3b\] {
+    --tw-shadow: 0 0 5px var(--tw-shadow-color, #ff3b3b);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_0_6px_\#ff3b3b\] {
+    --tw-shadow: 0 0 6px var(--tw-shadow-color, #ff3b3b);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
   .shadow-inner {
     --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, #0000000d);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -5526,6 +5537,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .shadow-\[\#00000099\] {
       --tw-shadow-color: color-mix(in oklab, #0009 var(--tw-shadow-alpha), transparent);
+    }
+  }
+
+  .shadow-black\/60 {
+    --tw-shadow-color: #0009;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .shadow-black\/60 {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-black) 60%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
 
@@ -5745,6 +5766,11 @@
     transition-behavior: normal;
   }
 
+  .duration-75 {
+    --tw-duration: 75ms;
+    transition-duration: 75ms;
+  }
+
   .duration-100 {
     --tw-duration: .1s;
     transition-duration: .1s;
@@ -5758,6 +5784,11 @@
   .duration-300 {
     --tw-duration: .3s;
     transition-duration: .3s;
+  }
+
+  .duration-500 {
+    --tw-duration: .5s;
+    transition-duration: .5s;
   }
 
   .duration-1000 {
@@ -6303,10 +6334,6 @@
   @media (hover: hover) {
     .hover\:border-\[\#00aff0aa\]:hover {
       border-color: #00aff0aa;
-    }
-
-    .hover\:border-\[\#9922ffaa\]:hover {
-      border-color: #92fa;
     }
 
     .hover\:text-foreground:hover {
@@ -6948,6 +6975,10 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:flex {
+      display: flex;
+    }
+
     .lg\:grid {
       display: grid;
     }
@@ -6970,6 +7001,10 @@
 
     .lg\:gap-16 {
       gap: calc(var(--spacing) * 16);
+    }
+
+    .lg\:px-10 {
+      padding-inline: calc(var(--spacing) * 10);
     }
 
     .lg\:px-12 {
@@ -7601,19 +7636,6 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
-body:before {
-  content: "";
-  pointer-events: none;
-  opacity: .13;
-  z-index: 0;
-  background-image: radial-gradient(#00aff047 .7px, #0000 .7px);
-  background-size: 24px 24px;
-  position: fixed;
-  inset: 0;
-  -webkit-mask-image: linear-gradient(#000, #0000 90%);
-  mask-image: linear-gradient(#000, #0000 90%);
-}
-
 ::selection {
   color: #fff;
   background: #00aff066;
@@ -7623,25 +7645,21 @@ body:before {
   display: none;
 }
 
-.site-grid {
-  background-image: linear-gradient(#00aff00f 1px, #0000 1px), linear-gradient(90deg, #00aff00f 1px, #0000 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(#000 0%, #0000 80%);
-  mask-image: linear-gradient(#000 0%, #0000 80%);
-}
-
 .glass {
   background: var(--panel);
   border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
 }
 
-.gradient-text {
-  background: linear-gradient(110deg, #e8f8ff 10%, #3cf 50%, #08c 100%);
-  color: #0000;
-  -webkit-background-clip: text;
-  background-clip: text;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: .9s linear infinite spin;
 }
 
 @keyframes pulse {
@@ -7650,10 +7668,75 @@ body:before {
   }
 }
 
+.live-dot {
+  animation: 1.4s ease-in-out infinite pulse;
+}
+
+@keyframes commentIn {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.comment-in {
+  animation: .28s cubic-bezier(.22, 1, .36, 1) both commentIn;
+}
+
+@keyframes commentLife {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+
+  8% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.comment-life {
+  animation: 4.5s forwards commentLife;
+}
+
+@keyframes reactionUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0)scale(1);
+  }
+
+  60% {
+    opacity: .8;
+    transform: translateY(-70px)scale(1.15);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-130px)scale(.8);
+  }
+}
+
+.reaction-up {
+  animation: 2.2s ease-out forwards reactionUp;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
 
   to {
@@ -7662,26 +7745,12 @@ body:before {
   }
 }
 
-@keyframes progressFill {
-  from {
-    width: 0;
-  }
-
-  to {
-    width: 72%;
-  }
-}
-
-.live-dot {
-  animation: 1.8s ease-in-out infinite pulse;
-}
-
 .fade-in {
-  animation: .7s cubic-bezier(.22, 1, .36, 1) both fadeUp;
+  animation: .55s cubic-bezier(.22, 1, .36, 1) both fadeUp;
 }
 
-.progress-bar {
-  animation: 1.5s cubic-bezier(.22, 1, .36, 1) .4s both progressFill;
+.progress-glow {
+  box-shadow: 0 0 8px #00aff0b3, 0 0 20px #00aff04d;
 }
 
 @property --tw-translate-x {
@@ -8128,12 +8197,6 @@ body:before {
   syntax: "*";
   inherits: false;
   initial-value: "";
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes ping {

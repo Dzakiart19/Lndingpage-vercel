@@ -1,270 +1,286 @@
 "use client";
-import { useEffect, useState } from "react";
-import { ArrowRight, Eye, Lock, ShieldCheck, Users, Zap } from "lucide-react";
-
-function Count() {
-  const [count, setCount] = useState(8241);
-  useEffect(() => {
-    const t = setInterval(() => setCount(n => n + (Math.random() > .45 ? 1 : -1)), 1800);
-    return () => clearInterval(t);
-  }, []);
-  return <span suppressHydrationWarning>{count.toLocaleString()}</span>;
-}
+import { useEffect, useState, useRef } from "react";
+import { ArrowRight, Eye, Lock, Shield, Wifi } from "lucide-react";
 
 const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
-const TOTAL = 3;
 
-/* Desktop — ring countdown */
-function CountdownRing({ size = 96 }: { size?: number }) {
-  const [sec, setSec] = useState(TOTAL);
-  const radius = (size - 10) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - sec / TOTAL);
+/* ─── Fake data ─────────────────────────────────────────── */
+const COMMENTS = [
+  { user: "sarah_kv",      text: "omg finally!! 🔥",              color: "#ff6b9d" },
+  { user: "mike_fan09",    text: "been waiting all day 😍",        color: "#00aff0" },
+  { user: "xo_lover22",   text: "🔥🔥🔥 yessss",                  color: "#ffd700" },
+  { user: "priv_member",  text: "private link only 🙈",           color: "#a78bfa" },
+  { user: "anon_viewer",  text: "HD stream finally 👀",            color: "#34d399" },
+  { user: "night_fan22",  text: "exclusive 🔒 never disappoints", color: "#f87171" },
+  { user: "vip_sub24",    text: "worth every second ✨",           color: "#60a5fa" },
+  { user: "vip_access",   text: "💎💎 she's live bro",            color: "#fbbf24" },
+  { user: "streamlvr_x",  text: "this is actually insane 🔥",     color: "#c084fc" },
+  { user: "hidden_fan",   text: "finally got the link!! 😤",      color: "#2dd4bf" },
+  { user: "fan_2025",     text: "she went live!! 😍😍",           color: "#fb923c" },
+  { user: "night_mode1",  text: "premium quality fr 💯",          color: "#e879f9" },
+  { user: "sub_only_vip", text: "private room hits different 🥵", color: "#4ade80" },
+  { user: "naughty_99",   text: "🙌🙌🙌 LETS GOOO",              color: "#f472b6" },
+];
+
+const REACTIONS = ["❤️", "🔥", "😍", "💎", "👀", "🥵", "✨", "💯"];
+
+const STATUS_STEPS = [
+  "Preparing broadcast…",
+  "Establishing secure connection…",
+  "Loading private content…",
+  "Almost ready…",
+];
+
+/* ─── Viewer count ──────────────────────────────────────── */
+function ViewerCount() {
+  const [n, setN] = useState(929744);
   useEffect(() => {
-    if (sec <= 0) { window.location.href = AD_URL; return; }
-    const t = setTimeout(() => setSec(s => s - 1), 1000);
-    return () => clearTimeout(t);
-  }, [sec]);
+    const t = setInterval(() => setN(v => v + Math.floor(Math.random() * 7) - 2), 1100);
+    return () => clearInterval(t);
+  }, []);
+  return <span suppressHydrationWarning>{n.toLocaleString()}</span>;
+}
+
+/* ─── Comment feed ──────────────────────────────────────── */
+type CItem = { id: number; user: string; text: string; color: string };
+
+function CommentFeed() {
+  const [items, setItems] = useState<CItem[]>([]);
+  const ctr = useRef(0);
+  useEffect(() => {
+    const push = () => {
+      const src = COMMENTS[Math.floor(Math.random() * COMMENTS.length)];
+      setItems(prev => [{ ...src, id: ++ctr.current }, ...prev].slice(0, 8));
+    };
+    push(); push();
+    const iv = setInterval(() => push(), 650 + Math.random() * 700);
+    return () => clearInterval(iv);
+  }, []);
+
   return (
-    <div className="flex flex-col items-center gap-1.5">
-      <p className="text-[9px] uppercase tracking-[.22em] text-[#00aff0] font-semibold">Auto Redirect</p>
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="absolute inset-0" style={{ transform: "rotate(-90deg)" }}>
-          <circle cx={size/2} cy={size/2} r={radius} fill="none" stroke="rgba(0,175,240,0.15)" strokeWidth={5} />
-          <circle cx={size/2} cy={size/2} r={radius} fill="none"
-            stroke="url(#ringCyan)" strokeWidth={5} strokeLinecap="round"
-            strokeDasharray={circumference} strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.4,0,.2,1)" }}
-          />
-          <defs>
-            <linearGradient id="ringCyan" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#33ccff" />
-              <stop offset="100%" stopColor="#0088bb" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-bold text-[#e8f8ff] tabular-nums"
-            style={{ fontSize: size * 0.38, lineHeight: 1 }}>
-            {sec <= 0 ? 0 : sec}
-          </span>
-          <span className="text-[8px] uppercase tracking-[.14em] text-[#0088aa] mt-0.5">sec</span>
+    <div className="flex flex-col-reverse gap-1.5 w-full">
+      {items.map(c => (
+        <div key={c.id} className="comment-life flex items-center gap-2">
+          {/* Avatar */}
+          <div
+            className="h-6 w-6 flex-shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-md"
+            style={{ background: c.color }}
+          >
+            {c.user[0].toUpperCase()}
+          </div>
+          {/* Bubble */}
+          <div className="glass rounded-2xl px-3 py-1 text-[11px] max-w-[210px]">
+            <span className="font-semibold" style={{ color: c.color }}>{c.user}</span>
+            <span className="text-white/75 ml-1">{c.text}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Floating reactions ────────────────────────────────── */
+type RItem = { id: number; emoji: string; x: number };
+
+function FloatingReactions() {
+  const [items, setItems] = useState<RItem[]>([]);
+  const ctr = useRef(0);
+  useEffect(() => {
+    const push = () =>
+      setItems(prev => [
+        { id: ++ctr.current, emoji: REACTIONS[Math.floor(Math.random() * REACTIONS.length)], x: 10 + Math.random() * 80 },
+        ...prev,
+      ].slice(0, 10));
+    const iv = setInterval(push, 550 + Math.random() * 450);
+    return () => clearInterval(iv);
+  }, []);
+  return (
+    <div className="relative h-36 w-16 overflow-hidden">
+      {items.map(r => (
+        <span
+          key={r.id}
+          className="reaction-up absolute bottom-0 text-xl select-none"
+          style={{ left: `${r.x}%` }}
+        >
+          {r.emoji}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Main live card ────────────────────────────────────── */
+function LiveCard() {
+  const [pct, setPct] = useState(0);
+  const [step, setStep] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // Fill progress bar over 3s
+    const iv = setInterval(() => setPct(p => (p >= 100 ? 100 : p + 2.2)), 66);
+    const s1 = setTimeout(() => setStep(1), 700);
+    const s2 = setTimeout(() => setStep(2), 1600);
+    const s3 = setTimeout(() => setStep(3), 2500);
+    const s4 = setTimeout(() => setReady(true), 3000);
+    const redirect = setTimeout(() => { window.location.href = AD_URL; }, 3400);
+    return () => { clearInterval(iv); [s1, s2, s3, s4, redirect].forEach(clearTimeout); };
+  }, []);
+
+  return (
+    <div className="glass fade-in rounded-3xl overflow-hidden w-full max-w-[340px] mx-auto shadow-2xl shadow-black/60">
+
+      {/* Top bar */}
+      <div className="flex items-center justify-between px-5 pt-5 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="live-dot h-2.5 w-2.5 rounded-full bg-[#ff3b3b] shadow-[0_0_6px_#ff3b3b]" />
+          <span className="text-[11px] font-bold tracking-widest text-white uppercase">Live</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Eye size={11} className="text-[#00aff0]" />
+          <span className="font-mono text-[11px] text-white font-semibold"><ViewerCount /></span>
+          <span className="rounded px-1.5 py-0.5 text-[9px] font-black tracking-widest text-white bg-[#00aff0]">HD</span>
         </div>
       </div>
-      <p className="text-[8px] uppercase tracking-[.16em] text-[#004466]">Entering site…</p>
+
+      {/* Spinner */}
+      <div className="flex items-center justify-center py-5">
+        <div className="relative h-16 w-16">
+          {/* Track */}
+          <div className="absolute inset-0 rounded-full border-[3px] border-white/10" />
+          {/* Arc */}
+          <div className={`absolute inset-0 rounded-full border-[3px] border-transparent spinner
+            ${ready ? "border-t-[#00aff0] border-r-[#00aff0]" : "border-t-[#00aff0]"}`}
+          />
+          {/* Center dot */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className={`h-2 w-2 rounded-full transition-colors duration-500 ${ready ? "bg-[#00aff0]" : "bg-white/40"}`} />
+          </div>
+        </div>
+      </div>
+
+      {/* Status text */}
+      <div className="text-center px-6 pb-1">
+        <p className="text-[15px] font-semibold text-white tracking-tight">
+          {ready ? "Entering stream…" : STATUS_STEPS[step]}
+        </p>
+        <p className="mt-1 text-[11px] text-white/50">
+          {ready ? "Stream loaded · Redirecting now" : "Secure · Private · Encrypted"}
+        </p>
+      </div>
+
+      {/* Progress bar */}
+      <div className="px-6 mt-4">
+        <div className="h-[3px] w-full rounded-full bg-white/10 overflow-hidden">
+          <div
+            className="h-full rounded-full progress-glow bg-gradient-to-r from-[#0077aa] to-[#00ccff] transition-all duration-75 ease-linear"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <p className="mt-2 text-center text-[10px] text-white/35 tracking-wide">
+          {ready ? "100% · Loaded" : `${Math.round(pct)}% · Loading stream`}
+        </p>
+      </div>
+
+      {/* Divider */}
+      <div className="mx-5 mt-4 border-t border-white/8" />
+
+      {/* Room info */}
+      <div className="flex items-center justify-between px-5 py-3.5">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-[#00aff0] to-[#0066aa] flex items-center justify-center shadow-md">
+            <Lock size={14} className="text-white" />
+          </div>
+          <div>
+            <p className="text-[13px] font-semibold text-white leading-tight">Private Room 🔒</p>
+            <p className="text-[10px] text-white/50 mt-0.5">Exclusive Content · Members Only</p>
+          </div>
+        </div>
+        <Shield size={14} className="text-[#00aff0]" />
+      </div>
+
+      {/* Join button */}
+      <div className="px-5 pb-5">
+        <a
+          href={AD_URL}
+          className="flex w-full items-center justify-between rounded-2xl bg-gradient-to-r from-[#00aff0] to-[#0077aa] px-5 py-3.5 text-[13px] font-bold text-white hover:opacity-90 transition-opacity"
+        >
+          <span className="flex items-center gap-2">
+            <Wifi size={13} />
+            {ready ? "Enter Stream Now" : "Joining broadcast…"}
+          </span>
+          <ArrowRight size={14} />
+        </a>
+        <p className="mt-2.5 text-center text-[9px] text-white/30 tracking-wide uppercase">
+          Free Access · No Registration · 18+ Only
+        </p>
+      </div>
     </div>
   );
 }
 
-/* Mobile — plain big number, no ring */
-function CountdownInline() {
-  const [sec, setSec] = useState(TOTAL);
-  useEffect(() => {
-    if (sec <= 0) { window.location.href = AD_URL; return; }
-    const t = setTimeout(() => setSec(s => s - 1), 1000);
-    return () => clearTimeout(t);
-  }, [sec]);
-  return (
-    <div className="flex flex-col items-center leading-none">
-      <span className="text-[9px] uppercase tracking-[.2em] text-[#00aff0] mb-1">Redirecting in</span>
-      <span className="font-bold tabular-nums text-[#e8f8ff]" style={{ fontSize: 52, lineHeight: 1 }}>
-        {sec <= 0 ? 0 : sec}
-      </span>
-      <span className="text-[9px] uppercase tracking-widest text-[#005577] mt-0.5">seconds</span>
-    </div>
-  );
-}
-
+/* ─── Page ──────────────────────────────────────────────── */
 export default function Home() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#060d14] flex flex-col">
 
-      {/* Video Background */}
+      {/* Video background */}
       <video src="/heavy-rain.webm" autoPlay muted loop playsInline aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         style={{ zIndex: 0 }}
       />
+      {/* Overlay */}
       <div className="pointer-events-none absolute inset-0"
-        style={{ background: "linear-gradient(135deg, rgba(3,10,20,0.60) 0%, rgba(4,14,24,0.50) 50%, rgba(5,12,22,0.58) 100%)", zIndex: 1 }}
+        style={{ background: "linear-gradient(135deg,rgba(3,10,20,.72),rgba(4,14,24,.62),rgba(5,12,22,.70))", zIndex: 1 }}
       />
-      <div className="site-grid pointer-events-none absolute inset-0" style={{ zIndex: 2 }} />
-      <div className="pointer-events-none absolute left-[20%] top-[-160px] h-[560px] w-[560px] rounded-full bg-[#00aff0]/10 blur-[130px]" style={{ zIndex: 2 }} />
-      <div className="pointer-events-none absolute right-[-60px] bottom-[-60px] h-[400px] w-[400px] rounded-full bg-[#0077aa]/8 blur-[110px]" style={{ zIndex: 2 }} />
 
       {/* Nav */}
-      <nav className="relative z-20 flex items-center justify-between px-5 py-4 lg:px-12 lg:py-5">
-        <a href={AD_URL} className="flex items-center gap-2.5 font-bold tracking-tight text-sm">
-          <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#00ccff] to-[#0088bb] text-white">
-            <Eye size={14} />
+      <nav className="relative z-20 flex items-center justify-between px-5 py-3.5 lg:px-10">
+        <a href={AD_URL} className="flex items-center gap-2 font-bold tracking-tight text-sm">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-[#00ccff] to-[#0088bb] text-white">
+            <Eye size={13} />
           </span>
           PRIV<span className="text-[#00aff0]">VAULT</span>
         </a>
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[.15em] text-[#00aff0]">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#00aff0]" />
-            Creators Live
+        <div className="flex items-center gap-2">
+          <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#00aff0]">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#ff3b3b] shadow-[0_0_5px_#ff3b3b]" />
+            Live Now
           </span>
-          <span className="rounded-full border border-[#00aff033] bg-[#04121e] px-3 py-1.5 text-[10px] font-bold text-[#00aff0] tracking-widest">
-            18+
-          </span>
+          <span className="rounded-full border border-[#00aff033] bg-[#04121e] px-2.5 py-1 text-[10px] font-bold text-[#00aff0] tracking-widest">18+</span>
         </div>
       </nav>
 
-      {/* Main content */}
-      <section className="relative z-10 flex flex-1 min-h-0 items-center justify-center px-5 lg:px-12">
-        <div className="fade-in w-full max-w-5xl">
+      {/* Main layout */}
+      <section className="relative z-10 flex flex-1 min-h-0 items-center justify-center px-4">
+        <div className="w-full max-w-4xl flex items-center justify-center gap-8">
 
-          {/* ── MOBILE ── */}
-          <div className="flex flex-col items-center text-center gap-4 lg:hidden">
-
-            <div className="flex items-center gap-2 rounded-full border border-[#00aff033] bg-[#04121e] px-4 py-1.5">
-              <span className="live-dot h-2 w-2 rounded-full bg-[#00aff0]" />
-              <span className="text-[10px] uppercase tracking-[.18em] text-[#00ccff] font-semibold">New Creators Live Now</span>
-            </div>
-
-            <h1 className="text-[2.8rem] font-bold leading-[.88] tracking-[-.05em]">
-              Your Creators.<br />
-              <span className="gradient-text">Your Content.</span><br />
-              Unfiltered.
-            </h1>
-
-            <p className="text-[13px] leading-6 text-[#7aaabb] max-w-xs">
-              Subscribe to thousands of exclusive creators — direct access, no limits, no middlemen.
-            </p>
-
-            {/* Viewers online */}
-            <div className="glass w-full rounded-xl px-4 py-4">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] uppercase tracking-wider text-[#00aff0]">Creators online now</span>
-                <span className="font-mono text-[10px] text-[#004466]">PV / LIVE</span>
-              </div>
-              <div className="flex items-end justify-between mb-2">
-                <span className="font-mono text-3xl text-[#e8f8ff]"><Count /></span>
-                <span className="text-[9px] uppercase tracking-widest text-[#00aff0] mb-1">active now</span>
-              </div>
-              <div className="h-0.5 overflow-hidden rounded-full bg-[#001a2a]">
-                <div className="progress-bar h-full rounded-full bg-gradient-to-r from-[#004466] via-[#0088bb] to-[#00ccff]" />
-              </div>
-            </div>
-
-            {/* CTA */}
-            <a href={AD_URL}
-              className="w-full rounded-xl bg-gradient-to-r from-[#00aff0] to-[#0077aa] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-2">
-              Subscribe Free — No Credit Card
-              <ArrowRight size={14} />
-            </a>
-
-            {/* Countdown — big inline, no ring */}
-            <CountdownInline />
-
-            <div className="flex items-center gap-5 text-[9px] uppercase tracking-[.12em] text-[#004466]">
-              <span className="flex items-center gap-1.5"><ShieldCheck size={10} className="text-[#0077aa]" />Private</span>
-              <span className="flex items-center gap-1.5"><Lock size={10} className="text-[#0077aa]" />Encrypted</span>
-              <span className="flex items-center gap-1.5"><Zap size={10} className="text-[#0077aa]" />Instant Access</span>
-            </div>
+          {/* LEFT — Comments (hidden on small screens) */}
+          <div className="hidden lg:flex flex-col justify-end h-[440px] w-64 pb-4">
+            <CommentFeed />
           </div>
 
-          {/* ── DESKTOP ── */}
-          <div className="hidden lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-16">
-            <div>
-              <div className="mb-7 flex items-center gap-3">
-                <div className="flex items-center gap-2 rounded-full border border-[#00aff033] bg-[#04121e] px-4 py-1.5">
-                  <span className="live-dot h-2 w-2 rounded-full bg-[#00aff0]" />
-                  <span className="text-[10px] uppercase tracking-[.18em] text-[#00ccff] font-semibold">New Creators Live Now</span>
-                </div>
-                <span className="rounded-full border border-[#00aff033] bg-[#04121e] px-3 py-1 text-[10px] font-bold text-[#00aff0] tracking-widest">
-                  18+ Only
-                </span>
-              </div>
-
-              <h1 className="text-[5.2rem] font-bold leading-[.88] tracking-[-.06em]">
-                Your Creators.<br />
-                <span className="gradient-text">Your Content.</span><br />
-                Unfiltered.
-              </h1>
-
-              <p className="mt-7 max-w-md text-[14px] leading-7 text-[#7aaabb]">
-                Subscribe to thousands of exclusive creators — direct access from creator to fan, no limits, no middlemen, no censorship.
-              </p>
-
-              <div className="mt-8 flex items-center gap-6">
-                <div className="flex flex-wrap gap-3">
-                  <a href={AD_URL}
-                    className="rounded-full bg-gradient-to-r from-[#00aff0] to-[#0077aa] px-6 py-3.5 text-[12px] font-bold text-white hover:opacity-90 transition-opacity flex items-center gap-3">
-                    Subscribe Free — No Credit Card
-                    <ArrowRight size={13} />
-                  </a>
-                  <a href={AD_URL}
-                    className="rounded-full border border-[#00aff033] px-6 py-3.5 text-[12px] text-[#aaddee] hover:border-[#00aff0aa] transition-colors">
-                    Explore Creators
-                  </a>
-                </div>
-                <CountdownRing size={108} />
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[.14em] text-[#004466]">
-                <span className="flex items-center gap-2"><ShieldCheck size={12} className="text-[#0088aa]" />100% Private</span>
-                <span className="flex items-center gap-2"><Lock size={12} className="text-[#0088aa]" />End-to-end Encrypted</span>
-                <span className="flex items-center gap-2"><Zap size={12} className="text-[#0088aa]" />Instant Access</span>
-              </div>
-            </div>
-
-            {/* Right card */}
-            <div className="relative">
-              <div className="glass relative overflow-hidden rounded-2xl p-5 shadow-2xl shadow-[#00000099]">
-                <div className="flex items-center justify-between border-b border-[#00aff015] pb-4">
-                  <span className="flex items-center gap-2 text-[11px] text-[#55bbdd]">
-                    <span className="live-dot h-2 w-2 rounded-full bg-[#00aff0]" />
-                    Creator Status
-                  </span>
-                  <span className="font-mono text-[10px] text-[#005577]">PV / 4F9B</span>
-                </div>
-
-                <div className="py-6">
-                  <div className="mb-2 flex items-end justify-between">
-                    <span className="font-mono text-5xl tracking-tight text-[#e8f8ff]"><Count /></span>
-                    <span className="mb-1 text-[9px] uppercase tracking-[.14em] text-[#00aff0]">creators live</span>
-                  </div>
-                  <div className="h-1 overflow-hidden rounded-full bg-[#001a2a]">
-                    <div className="progress-bar h-full rounded-full bg-gradient-to-r from-[#004466] via-[#0088bb] to-[#00ccff]" />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#00aff015] bg-[#04121eaa] p-4">
-                    <Users size={15} className="mb-5 text-[#0099cc]" />
-                    <div className="text-lg text-[#e8f8ff]">34,800+</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#005577]">creators</div>
-                  </div>
-                  <div className="rounded-xl border border-[#00aff015] bg-[#04121eaa] p-4">
-                    <Eye size={15} className="mb-5 text-[#0099cc]" />
-                    <div className="text-lg text-[#e8f8ff]">HD / 4K</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#005577]">content</div>
-                  </div>
-                </div>
-
-                <a href={AD_URL}
-                  className="mt-4 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#00aff0] to-[#006688] px-4 py-3.5 text-[12px] font-bold text-white">
-                  Subscribe Free
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-
-              <div className="absolute -bottom-4 -left-4 glass rounded-xl px-4 py-3 text-[10px]">
-                <span className="mr-2 font-bold text-[#00aff0]">JUST NOW</span>
-                <span className="text-[#88ccdd]">New creator started streaming</span>
-              </div>
-            </div>
+          {/* CENTER — Live card */}
+          <div className="flex-shrink-0 w-full max-w-[340px]">
+            <LiveCard />
           </div>
 
+          {/* RIGHT — Reactions (hidden on small screens) */}
+          <div className="hidden lg:flex flex-col justify-end h-[440px] w-20 pb-4">
+            <FloatingReactions />
+          </div>
         </div>
       </section>
 
+      {/* Mobile comments — shown below card on small screens */}
+      <div className="relative z-20 lg:hidden px-4 pb-3 max-h-32 overflow-hidden">
+        <CommentFeed />
+      </div>
+
       {/* Footer */}
-      <footer className="relative z-20 flex items-center justify-between px-5 pb-4 pt-2 text-[9px] uppercase tracking-[.12em] text-[#003344] lg:px-12 lg:pb-5 lg:text-[10px]">
+      <footer className="relative z-20 flex items-center justify-between px-5 pb-3 pt-1 text-[9px] uppercase tracking-widest text-[#003344] lg:px-10">
         <span className="font-bold text-[#006688]">PRIV<span className="text-[#00aff0]">VAULT</span></span>
-        <span className="hidden sm:block">Creators you love · All in one place · 18+ Only</span>
-        <span className="text-[#00aff0]">● Live Now</span>
+        <span className="hidden sm:block">Secure · Private · Encrypted</span>
+        <span className="text-[#00aff0]">● Streaming</span>
       </footer>
     </main>
   );
