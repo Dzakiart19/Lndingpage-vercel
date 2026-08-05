@@ -2240,8 +2240,8 @@
     max-width: var(--container-5xl);
   }
 
-  .max-w-\[210px\] {
-    max-width: 210px;
+  .max-w-\[230px\] {
+    max-width: 230px;
   }
 
   .max-w-\[340px\] {
@@ -3000,6 +3000,10 @@
     gap: calc(var(--spacing) * 8);
   }
 
+  .gap-\[5px\] {
+    gap: 5px;
+  }
+
   :where(.space-y-0 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block: 0;
@@ -3594,6 +3598,16 @@
     background-color: var(--color-black);
   }
 
+  .bg-black\/30 {
+    background-color: #0000004d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/30 {
+      background-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+
   .bg-black\/80 {
     background-color: #000c;
   }
@@ -3674,6 +3688,16 @@
 
   .bg-white {
     background-color: var(--color-white);
+  }
+
+  .bg-white\/8 {
+    background-color: #ffffff14;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/8 {
+      background-color: color-mix(in oklab, var(--color-white) 8%, transparent);
+    }
   }
 
   .bg-white\/10 {
@@ -4369,6 +4393,10 @@
     padding-block: calc(var(--spacing) * 10);
   }
 
+  .py-\[5px\] {
+    padding-block: 5px;
+  }
+
   .pt-0 {
     padding-top: 0;
   }
@@ -4594,6 +4622,10 @@
 
   .text-\[0\.8rem\] {
     font-size: .8rem;
+  }
+
+  .text-\[8px\] {
+    font-size: 8px;
   }
 
   .text-\[9px\] {
@@ -4909,6 +4941,16 @@
     color: var(--color-white);
   }
 
+  .text-white\/20 {
+    color: #fff3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/20 {
+      color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+
   .text-white\/30 {
     color: #ffffff4d;
   }
@@ -4949,13 +4991,23 @@
     }
   }
 
-  .text-white\/75 {
-    color: #ffffffbf;
+  .text-white\/55 {
+    color: #ffffff8c;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    .text-white\/75 {
-      color: color-mix(in oklab, var(--color-white) 75%, transparent);
+    .text-white\/55 {
+      color: color-mix(in oklab, var(--color-white) 55%, transparent);
+    }
+  }
+
+  .text-white\/90 {
+    color: #ffffffe6;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .text-white\/90 {
+      color: color-mix(in oklab, var(--color-white) 90%, transparent);
     }
   }
 
@@ -5403,6 +5455,12 @@
 
   .backdrop-blur {
     --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
@@ -7368,44 +7426,25 @@ body {
   animation: 1.4s ease-in-out infinite pulse;
 }
 
-@keyframes commentIn {
-  from {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.comment-in {
-  animation: .28s cubic-bezier(.22, 1, .36, 1) both commentIn;
-}
-
-@keyframes commentLife {
+@keyframes chatRow {
   0% {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateY(6px)scale(.97);
   }
 
-  8% {
+  60% {
     opacity: 1;
-    transform: translateX(0);
-  }
-
-  80% {
-    opacity: 1;
+    transform: translateY(-1px)scale(1.005);
   }
 
   100% {
-    opacity: 0;
+    opacity: 1;
+    transform: translateY(0)scale(1);
   }
 }
 
-.comment-life {
-  animation: 4.5s forwards commentLife;
+.chat-row {
+  animation: .22s cubic-bezier(.22, 1, .36, 1) both chatRow;
 }
 
 @keyframes reactionUp {

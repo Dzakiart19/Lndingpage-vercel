@@ -1,26 +1,26 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { ArrowRight, Eye, Lock, Shield, Wifi } from "lucide-react";
+import { ArrowRight, Eye, Lock, Shield, Wifi, Crown, Star, ShieldCheck } from "lucide-react";
 
 const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
 
 /* ─── Fake data ─────────────────────────────────────────── */
 const COMMENTS = [
-  { user: "sarah_kv",      text: "omg finally!! 🔥",              color: "#ff6b9d" },
-  { user: "mike_fan09",    text: "been waiting all day 😍",        color: "#00aff0" },
-  { user: "xo_lover22",   text: "🔥🔥🔥 yessss",                  color: "#ffd700" },
-  { user: "priv_member",  text: "private link only 🙈",           color: "#a78bfa" },
-  { user: "anon_viewer",  text: "HD stream finally 👀",            color: "#34d399" },
-  { user: "night_fan22",  text: "exclusive 🔒 never disappoints", color: "#f87171" },
-  { user: "vip_sub24",    text: "worth every second ✨",           color: "#60a5fa" },
-  { user: "vip_access",   text: "💎💎 she's live bro",            color: "#fbbf24" },
-  { user: "streamlvr_x",  text: "this is actually insane 🔥",     color: "#c084fc" },
-  { user: "hidden_fan",   text: "finally got the link!! 😤",      color: "#2dd4bf" },
-  { user: "fan_2025",     text: "she went live!! 😍😍",           color: "#fb923c" },
-  { user: "night_mode1",  text: "premium quality fr 💯",          color: "#e879f9" },
-  { user: "sub_only_vip", text: "private room hits different 🥵", color: "#4ade80" },
-  { user: "naughty_99",   text: "🙌🙌🙌 LETS GOOO",              color: "#f472b6" },
-];
+  { user: "sarah_kv",      text: "omg finally!! 🔥",              badge: null },
+  { user: "mike_fan09",    text: "been waiting all day 😍",        badge: "crown" },
+  { user: "xo_lover22",   text: "🔥🔥🔥 yessss",                  badge: null },
+  { user: "priv_member",  text: "private link only 🙈",           badge: "shield" },
+  { user: "anon_viewer",  text: "HD stream finally 👀",            badge: null },
+  { user: "night_fan22",  text: "exclusive never disappoints 🔒", badge: "crown" },
+  { user: "vip_sub24",    text: "worth every second ✨",           badge: "star" },
+  { user: "vip_access",   text: "💎 she's live bro",              badge: "star" },
+  { user: "streamlvr_x",  text: "this is actually insane 🔥",     badge: null },
+  { user: "hidden_fan",   text: "finally got the link!! 😤",      badge: null },
+  { user: "fan_2025",     text: "she went live!! 😍",             badge: null },
+  { user: "night_mode1",  text: "premium quality fr 💯",          badge: "crown" },
+  { user: "sub_only_vip", text: "private room hits different",    badge: "star" },
+  { user: "naughty_99",   text: "LETS GOOO 🙌",                   badge: null },
+] as const;
 
 const REACTIONS = ["❤️", "🔥", "😍", "💎", "👀", "🥵", "✨", "💯"];
 
@@ -42,7 +42,15 @@ function ViewerCount() {
 }
 
 /* ─── Comment feed ──────────────────────────────────────── */
-type CItem = { id: number; user: string; text: string; color: string };
+type BadgeType = "crown" | "shield" | "star" | null;
+type CItem = { id: number; user: string; text: string; badge: BadgeType };
+
+function ChatBadge({ type }: { type: BadgeType }) {
+  if (type === "crown")  return <Crown size={9} className="flex-shrink-0 text-white/50" />;
+  if (type === "shield") return <ShieldCheck size={9} className="flex-shrink-0 text-white/50" />;
+  if (type === "star")   return <Star size={9} className="flex-shrink-0 text-white/50" />;
+  return null;
+}
 
 function CommentFeed() {
   const [items, setItems] = useState<CItem[]>([]);
@@ -50,29 +58,37 @@ function CommentFeed() {
   useEffect(() => {
     const push = () => {
       const src = COMMENTS[Math.floor(Math.random() * COMMENTS.length)];
-      setItems(prev => [{ ...src, id: ++ctr.current }, ...prev].slice(0, 8));
+      setItems(prev => [{ ...src, id: ++ctr.current }, ...prev].slice(0, 9));
     };
-    push(); push();
-    const iv = setInterval(() => push(), 650 + Math.random() * 700);
+    push(); push(); push();
+    const iv = setInterval(() => push(), 700 + Math.random() * 600);
     return () => clearInterval(iv);
   }, []);
 
   return (
-    <div className="flex flex-col-reverse gap-1.5 w-full">
+    <div className="relative flex flex-col-reverse gap-[5px] w-full">
+      {/* Fade top edge */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-14 z-10"
+        style={{ background: "linear-gradient(to bottom, rgba(6,13,20,.95) 0%, transparent 100%)" }} />
       {items.map(c => (
-        <div key={c.id} className="comment-life flex items-center gap-2">
-          {/* Avatar */}
-          <div
-            className="h-6 w-6 flex-shrink-0 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-md"
-            style={{ background: c.color }}
-          >
-            {c.user[0].toUpperCase()}
-          </div>
-          {/* Bubble */}
-          <div className="glass rounded-2xl px-3 py-1 text-[11px] max-w-[210px]">
-            <span className="font-semibold" style={{ color: c.color }}>{c.user}</span>
-            <span className="text-white/75 ml-1">{c.text}</span>
-          </div>
+        <div key={c.id} className="chat-row flex items-center gap-[5px] w-fit max-w-[230px]
+          rounded-2xl px-2.5 py-[5px] bg-black/30 backdrop-blur-md">
+          {/* monochrome badge */}
+          {c.badge && (
+            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-white/8 flex-shrink-0">
+              <ChatBadge type={c.badge} />
+            </span>
+          )}
+          {/* username */}
+          <span className="text-[11px] font-bold text-white/90 leading-none whitespace-nowrap tracking-tight">
+            {c.user}
+          </span>
+          {/* dot separator */}
+          <span className="text-[8px] text-white/20 leading-none flex-shrink-0">·</span>
+          {/* message */}
+          <span className="text-[11px] text-white/55 leading-none truncate">
+            {c.text}
+          </span>
         </div>
       ))}
     </div>

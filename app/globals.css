@@ -42,21 +42,13 @@ body {
 @keyframes pulse { 0%, 100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
 .live-dot { animation: pulse 1.4s ease-in-out infinite; }
 
-/* Comment slide-in */
-@keyframes commentIn {
-  from { opacity: 0; transform: translateX(-16px); }
-  to   { opacity: 1; transform: translateX(0); }
+/* Platform-style chat row pop-in */
+@keyframes chatRow {
+  0%   { opacity: 0; transform: translateY(6px) scale(.97); }
+  60%  { opacity: 1; transform: translateY(-1px) scale(1.005); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
-.comment-in { animation: commentIn 0.28s cubic-bezier(.22,1,.36,1) both; }
-
-/* Comment fade-out after 4s */
-@keyframes commentLife {
-  0%   { opacity: 0; transform: translateX(-14px); }
-  8%   { opacity: 1; transform: translateX(0); }
-  80%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-.comment-life { animation: commentLife 4.5s ease forwards; }
+.chat-row { animation: chatRow 0.22s cubic-bezier(.22,1,.36,1) both; }
 
 /* Reaction float up */
 @keyframes reactionUp {
