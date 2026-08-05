@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MediaShare — Private, always live",
-  description: "The private high-speed network for the things worth sharing.",
+  title: "PRIVVAULT — Exclusive. Uncensored. Private.",
+  description: "Premium private content platform. Direct access, no hidden fees, no delays.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, Eye, Lock, Radio, ShieldCheck, Users, Zap } from "lucide-react";
+import { ArrowRight, Eye, Lock, ShieldCheck, Users, Zap } from "lucide-react";
 
 function Count() {
   const [count, setCount] = useState(8241);
@@ -12,9 +12,15 @@ function Count() {
 }
 
 const AD_URL = "https://turbulentrefreshments.com/khj65tru?key=188aaea14e197cc95790b8dca5bbbdfd";
+const TOTAL = 3;
 
-function Redirect() {
-  const [sec, setSec] = useState(3);
+function CountdownRing({ size = 96 }: { size?: number }) {
+  const [sec, setSec] = useState(TOTAL);
+  const radius = (size - 10) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const progress = sec / TOTAL;
+  const offset = circumference * (1 - progress);
+
   useEffect(() => {
     if (sec <= 0) {
       window.location.href = AD_URL;
@@ -23,7 +29,58 @@ function Redirect() {
     const t = setTimeout(() => setSec(s => s - 1), 1000);
     return () => clearTimeout(t);
   }, [sec]);
-  return <span>{sec}s</span>;
+
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <p className="text-[9px] uppercase tracking-[.22em] text-[#cc5555] font-semibold">
+        Auto Redirect
+      </p>
+      <div className="relative" style={{ width: size, height: size }}>
+        {/* Track */}
+        <svg width={size} height={size} className="absolute inset-0 -rotate-90" style={{ transform: "rotate(-90deg)" }}>
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="none"
+            stroke="rgba(180,20,20,0.18)"
+            strokeWidth={5}
+          />
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="none"
+            stroke="url(#ringGrad)"
+            strokeWidth={5}
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.4,0,.2,1)" }}
+          />
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#ff5555" />
+              <stop offset="100%" stopColor="#cc1111" />
+            </linearGradient>
+          </defs>
+        </svg>
+        {/* Number */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span
+            className="font-bold text-[#fff0f0] tabular-nums"
+            style={{ fontSize: size * 0.38, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}
+          >
+            {sec <= 0 ? 0 : sec}
+          </span>
+          <span className="text-[8px] uppercase tracking-[.14em] text-[#aa4444] mt-0.5">sec</span>
+        </div>
+      </div>
+      <p className="text-[8px] uppercase tracking-[.16em] text-[#663333]">
+        Entering site…
+      </p>
+    </div>
+  );
 }
 
 export default function Home() {
@@ -39,7 +96,7 @@ export default function Home() {
 
       {/* Nav */}
       <nav className="relative z-20 flex items-center justify-between px-5 py-4 lg:px-12 lg:py-5">
-        <a href="#" className="flex items-center gap-2.5 font-bold tracking-tight text-sm">
+        <a href={AD_URL} className="flex items-center gap-2.5 font-bold tracking-tight text-sm">
           <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#ff3333] to-[#880000] text-white">
             <Eye size={14} />
           </span>
@@ -60,8 +117,8 @@ export default function Home() {
       <section className="relative z-10 flex flex-1 min-h-0 items-center justify-center px-5 lg:px-12">
         <div className="fade-in w-full max-w-5xl">
 
-          {/* Mobile layout */}
-          <div className="flex flex-col items-center text-center gap-5 lg:hidden">
+          {/* ── MOBILE ─────────────────────────────────── */}
+          <div className="flex flex-col items-center text-center gap-4 lg:hidden">
 
             <div className="flex items-center gap-2 rounded-full border border-[#ff222233] bg-[#1a0000] px-4 py-1.5">
               <span className="live-dot h-2 w-2 rounded-full bg-[#ff3333]" />
@@ -93,14 +150,18 @@ export default function Home() {
               </div>
             </div>
 
-            <a href={AD_URL} className="w-full rounded-xl bg-gradient-to-r from-[#dd2222] to-[#880000] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-3">
-              Enter Now — Free Access
-              <ArrowRight size={14} />
-            </a>
-
-            <p className="text-[10px] text-[#553333]">
-              Auto redirect in <Redirect /> · High Speed · Secure
-            </p>
+            {/* CTA + Countdown side by side */}
+            <div className="w-full flex items-center gap-4">
+              <a
+                href={AD_URL}
+                className="flex-1 rounded-xl bg-gradient-to-r from-[#dd2222] to-[#880000] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-2"
+              >
+                Enter Now — Free Access
+                <ArrowRight size={14} />
+              </a>
+              {/* Big countdown */}
+              <CountdownRing size={80} />
+            </div>
 
             <div className="flex items-center gap-5 text-[9px] uppercase tracking-[.12em] text-[#5a2222]">
               <span className="flex items-center gap-1.5"><ShieldCheck size={10} className="text-[#882222]" />Anonymous</span>
@@ -109,7 +170,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Desktop layout */}
+          {/* ── DESKTOP ────────────────────────────────── */}
           <div className="hidden lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-16">
             <div>
               <div className="mb-7 flex items-center gap-3">
@@ -132,19 +193,27 @@ export default function Home() {
                 Premium adult content platform. Direct access to thousands of creators — no hidden fees, no delays, no censorship.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#" className="rounded-full bg-gradient-to-r from-[#dd2222] to-[#880000] px-6 py-3.5 text-[12px] font-bold text-white hover:opacity-90 transition-opacity flex items-center gap-3">
-                  Enter Now — Free Access
-                  <ArrowRight size={13} />
-                </a>
-                <a href="#" className="rounded-full border border-[#cc222233] px-6 py-3.5 text-[12px] text-[#ffbbbb] hover:border-[#cc2222aa] transition-colors">
-                  Browse Creators
-                </a>
-              </div>
+              {/* CTA row + big countdown */}
+              <div className="mt-8 flex items-center gap-6">
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={AD_URL}
+                    className="rounded-full bg-gradient-to-r from-[#dd2222] to-[#880000] px-6 py-3.5 text-[12px] font-bold text-white hover:opacity-90 transition-opacity flex items-center gap-3"
+                  >
+                    Enter Now — Free Access
+                    <ArrowRight size={13} />
+                  </a>
+                  <a
+                    href={AD_URL}
+                    className="rounded-full border border-[#cc222233] px-6 py-3.5 text-[12px] text-[#ffbbbb] hover:border-[#cc2222aa] transition-colors"
+                  >
+                    Browse Creators
+                  </a>
+                </div>
 
-              <p className="mt-4 text-[10px] text-[#553333]">
-                Auto redirect in <Redirect /> · Secure Connection · No Registration Needed
-              </p>
+                {/* Big countdown ring */}
+                <CountdownRing size={108} />
+              </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[.14em] text-[#5a2222]">
                 <span className="flex items-center gap-2"><ShieldCheck size={12} className="text-[#aa2222]" />100% Anonymous</span>
@@ -187,7 +256,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                <a href="#" className="mt-4 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#cc1111] to-[#770000] px-4 py-3.5 text-[12px] font-bold text-white">
+                <a
+                  href={AD_URL}
+                  className="mt-4 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#cc1111] to-[#770000] px-4 py-3.5 text-[12px] font-bold text-white"
+                >
                   Click to Continue
                   <ArrowRight size={14} />
                 </a>

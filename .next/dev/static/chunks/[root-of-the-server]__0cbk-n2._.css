@@ -1700,6 +1700,10 @@
     margin-top: calc(var(--spacing) * -4);
   }
 
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * .5);
+  }
+
   .mt-1 {
     margin-top: var(--spacing);
   }
@@ -2654,6 +2658,10 @@
 
   .scale-none {
     scale: none;
+  }
+
+  .-rotate-90 {
+    rotate: -90deg;
   }
 
   .rotate-45 {
@@ -4732,6 +4740,10 @@
     font-size: 5.2rem;
   }
 
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+
   .text-\[9px\] {
     font-size: 9px;
   }
@@ -4865,9 +4877,19 @@
     letter-spacing: .15em;
   }
 
+  .tracking-\[\.16em\] {
+    --tw-tracking: .16em;
+    letter-spacing: .16em;
+  }
+
   .tracking-\[\.18em\] {
     --tw-tracking: .18em;
     letter-spacing: .18em;
+  }
+
+  .tracking-\[\.22em\] {
+    --tw-tracking: .22em;
+    letter-spacing: .22em;
   }
 
   .tracking-tight {
@@ -5032,12 +5054,20 @@
     color: #a22;
   }
 
+  .text-\[\#aa4444\] {
+    color: #a44;
+  }
+
   .text-\[\#aa8888\] {
     color: #a88;
   }
 
   .text-\[\#cc4444\] {
     color: #c44;
+  }
+
+  .text-\[\#cc5555\] {
+    color: #c55;
   }
 
   .text-\[\#cc6666\] {
@@ -5078,6 +5108,10 @@
 
   .text-\[\#ffe0e0\] {
     color: #ffe0e0;
+  }
+
+  .text-\[\#fff0f0\] {
+    color: #fff0f0;
   }
 
   .text-amber-200 {
