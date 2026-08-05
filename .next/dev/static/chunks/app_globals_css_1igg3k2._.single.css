@@ -4801,6 +4801,11 @@
     letter-spacing: -.06em;
   }
 
+  .tracking-\[\.2em\] {
+    --tw-tracking: .2em;
+    letter-spacing: .2em;
+  }
+
   .tracking-\[\.12em\] {
     --tw-tracking: .12em;
     letter-spacing: .12em;
