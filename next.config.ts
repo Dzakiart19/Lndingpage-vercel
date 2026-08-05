@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
+const replitDomains = [
+  process.env.REPLIT_DEV_DOMAIN,
+  ...(process.env.REPLIT_DOMAINS ? process.env.REPLIT_DOMAINS.split(",") : []),
+].filter((v): v is string => Boolean(v));
+
 const nextConfig: NextConfig = {
-  allowedDevOrigins: [
-    "0b0effac-ea58-41ca-85d9-6af19309dfb1-00-vc7p9z3w54ht.sisko.replit.dev",
-    "127.0.0.1",
-    "localhost",
-  ],
+  // Allow all hosts in dev since Replit's preview domain can rotate.
+  allowedDevOrigins: [...new Set([...replitDomains, "127.0.0.1", "localhost"])],
 };
 
 export default nextConfig;
