@@ -45,10 +45,19 @@ function ViewerCount() {
 type BadgeType = "crown" | "shield" | "star" | null;
 type CItem = { id: number; user: string; text: string; badge: BadgeType };
 
+/* Muted, premium palette for usernames — no neon, no primary colors */
+const NAME_COLORS = ["#d8c9a3", "#c7a9a0", "#a3b7c2", "#b7a8c2", "#a3c2b0", "#cbb989"];
+function nameColor(user: string) {
+  let hash = 0;
+  for (let i = 0; i < user.length; i++) hash = user.charCodeAt(i) + ((hash << 5) - hash);
+  return NAME_COLORS[Math.abs(hash) % NAME_COLORS.length];
+}
+
 function ChatBadge({ type }: { type: BadgeType }) {
-  if (type === "crown")  return <Crown size={9} className="flex-shrink-0 text-white/50" />;
-  if (type === "shield") return <ShieldCheck size={9} className="flex-shrink-0 text-white/50" />;
-  if (type === "star")   return <Star size={9} className="flex-shrink-0 text-white/50" />;
+  const cls = "flex-shrink-0 text-[#cbb989]/80";
+  if (type === "crown")  return <Crown size={10} className={cls} />;
+  if (type === "shield") return <ShieldCheck size={10} className={cls} />;
+  if (type === "star")   return <Star size={10} className={cls} />;
   return null;
 }
 
@@ -58,39 +67,38 @@ function CommentFeed() {
   useEffect(() => {
     const push = () => {
       const src = COMMENTS[Math.floor(Math.random() * COMMENTS.length)];
-      setItems(prev => [{ ...src, id: ++ctr.current }, ...prev].slice(0, 9));
+      setItems(prev => [{ ...src, id: ++ctr.current }, ...prev].slice(0, 8));
     };
     push(); push(); push();
-    const iv = setInterval(() => push(), 700 + Math.random() * 600);
+    const iv = setInterval(() => push(), 750 + Math.random() * 650);
     return () => clearInterval(iv);
   }, []);
 
   return (
-    <div className="relative flex flex-col-reverse gap-[5px] w-full">
-      {/* Fade top edge */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-14 z-10"
-        style={{ background: "linear-gradient(to bottom, rgba(6,13,20,.95) 0%, transparent 100%)" }} />
-      {items.map(c => (
-        <div key={c.id} className="chat-row flex items-center gap-[5px] w-fit max-w-[230px]
-          rounded-2xl px-2.5 py-[5px] bg-black/30 backdrop-blur-md">
-          {/* monochrome badge */}
-          {c.badge && (
-            <span className="flex items-center justify-center w-4 h-4 rounded-full bg-white/8 flex-shrink-0">
-              <ChatBadge type={c.badge} />
+    <div className="relative w-full rounded-xl overflow-hidden">
+      {/* Cohesive glass panel behind the whole list, not per-row bubbles */}
+      <div className="pointer-events-none absolute inset-0"
+        style={{ background: "linear-gradient(180deg, transparent 0%, rgba(6,11,18,.5) 38%, rgba(6,11,18,.7) 100%)" }} />
+      {/* Slim gold hairline top edge — quiet premium accent */}
+      <div className="pointer-events-none absolute top-0 inset-x-3 h-px"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(203,185,137,.4), transparent)" }} />
+
+      <div className="relative flex flex-col-reverse gap-[7px] px-3 py-3 max-h-[210px] overflow-hidden">
+        {items.map(c => (
+          <div key={c.id} className="chat-row flex items-baseline gap-1.5 leading-snug">
+            {c.badge && <ChatBadge type={c.badge} />}
+            <span
+              className="text-[12px] font-semibold tracking-tight whitespace-nowrap"
+              style={{ color: nameColor(c.user) }}
+            >
+              {c.user}
             </span>
-          )}
-          {/* username */}
-          <span className="text-[11px] font-bold text-white/90 leading-none whitespace-nowrap tracking-tight">
-            {c.user}
-          </span>
-          {/* dot separator */}
-          <span className="text-[8px] text-white/20 leading-none flex-shrink-0">·</span>
-          {/* message */}
-          <span className="text-[11px] text-white/55 leading-none truncate">
-            {c.text}
-          </span>
-        </div>
-      ))}
+            <span className="text-[12px] text-white/65 font-light">
+              {c.text}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
