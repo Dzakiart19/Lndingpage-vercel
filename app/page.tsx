@@ -1,14 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowRight, Cloud, Globe2, Radio, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Eye, Lock, Radio, ShieldCheck, Users, Zap } from "lucide-react";
 
 function Count() {
-  const [count, setCount] = useState(473);
+  const [count, setCount] = useState(8241);
   useEffect(() => {
-    const t = setInterval(() => setCount(n => n + (Math.random() > .52 ? 1 : -1)), 2600);
+    const t = setInterval(() => setCount(n => n + (Math.random() > .45 ? 1 : -1)), 1800);
     return () => clearInterval(t);
   }, []);
-  return <span>{count}</span>;
+  return <span>{count.toLocaleString()}</span>;
+}
+
+function Redirect() {
+  const [sec, setSec] = useState(5);
+  useEffect(() => {
+    if (sec === 0) return;
+    const t = setTimeout(() => setSec(s => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [sec]);
+  return <span>{sec}s</span>;
 }
 
 export default function Home() {
@@ -18,149 +28,169 @@ export default function Home() {
       {/* Grid bg */}
       <div className="site-grid pointer-events-none absolute inset-0" />
 
-      {/* Red glow blobs */}
-      <div className="pointer-events-none absolute left-[30%] top-[-140px] h-[500px] w-[500px] rounded-full bg-[#dc2626]/15 blur-[120px]" />
-      <div className="pointer-events-none absolute right-[-80px] bottom-[-80px] h-[360px] w-[360px] rounded-full bg-[#991b1b]/10 blur-[100px]" />
+      {/* Glow blobs */}
+      <div className="pointer-events-none absolute left-[20%] top-[-160px] h-[560px] w-[560px] rounded-full bg-[#cc1111]/18 blur-[130px]" />
+      <div className="pointer-events-none absolute right-[-60px] bottom-[-60px] h-[400px] w-[400px] rounded-full bg-[#880000]/12 blur-[110px]" />
 
       {/* Nav */}
       <nav className="relative z-20 flex items-center justify-between px-5 py-4 lg:px-12 lg:py-5">
-        <a href="#" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
-          <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#ff6060] to-[#991b1b] text-white">
-            <Radio size={14} />
+        <a href="#" className="flex items-center gap-2.5 font-bold tracking-tight text-sm">
+          <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-gradient-to-br from-[#ff3333] to-[#880000] text-white">
+            <Eye size={14} />
           </span>
-          MEDIA<span className="text-[#ff4444]">SHARE</span>
+          PRIV<span className="text-[#ff3333]">VAULT</span>
         </a>
-        <div className="flex items-center gap-3 lg:gap-5">
-          <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[.14em] text-[#e07070]">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#ff4444]" />
-            System live
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[.15em] text-[#dd5555]">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#ff3333]" />
+            Live now
           </span>
-          <a href="#" className="rounded-full border border-[#cc333344] px-3 py-1.5 text-[11px] text-[#ffcccc] hover:border-[#cc3333aa] transition-colors">
-            Get access <ArrowRight size={11} className="ml-1 inline" />
-          </a>
+          <span className="rounded-full border border-[#ff000033] bg-[#1a0000] px-3 py-1.5 text-[10px] font-bold text-[#ff4444] tracking-widest">
+            18+
+          </span>
         </div>
       </nav>
 
-      {/* Hero */}
-      <section className="relative z-10 flex flex-1 min-h-0 items-center px-5 lg:px-12">
-        <div className="fade-in w-full">
+      {/* Main content */}
+      <section className="relative z-10 flex flex-1 min-h-0 items-center justify-center px-5 lg:px-12">
+        <div className="fade-in w-full max-w-5xl">
 
           {/* Mobile layout */}
-          <div className="flex flex-col gap-5 lg:hidden">
-            <div className="flex items-center gap-3">
-              <span className="eyebrow">Private media network</span>
-              <span className="h-px w-8 bg-[#7a2222]" />
+          <div className="flex flex-col items-center text-center gap-5 lg:hidden">
+
+            <div className="flex items-center gap-2 rounded-full border border-[#ff222233] bg-[#1a0000] px-4 py-1.5">
+              <span className="live-dot h-2 w-2 rounded-full bg-[#ff3333]" />
+              <span className="text-[10px] uppercase tracking-[.18em] text-[#ff5555] font-semibold">Live Update</span>
             </div>
 
-            <h1 className="text-[2.6rem] font-semibold leading-[.9] tracking-[-.055em] sm:text-[3.4rem]">
-              Your files.<br />
-              <span className="gradient-text">Always in<br />reach.</span>
+            <h1 className="text-[2.8rem] font-bold leading-[.88] tracking-[-.05em]">
+              Exclusive.<br />
+              <span className="gradient-text">Uncensored.</span><br />
+              Private.
             </h1>
 
-            <p className="text-[13px] leading-6 text-[#aa9090] max-w-sm">
-              A private, high-speed place for the things worth keeping close.
+            <p className="text-[13px] leading-6 text-[#aa8888] max-w-xs">
+              Premium adult content. No subscriptions hidden. Direct access to your creators.
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              <a href="#" className="rounded-full bg-gradient-to-r from-[#ff4444] to-[#991b1b] px-5 py-3 text-[12px] font-semibold text-white">
-                Enter the network <ArrowRight size={12} className="ml-2 inline" />
-              </a>
-              <a href="#" className="rounded-full border border-[#cc333344] px-5 py-3 text-[12px] text-[#ffcccc]">
-                See how it works
-              </a>
-            </div>
-
-            {/* Mobile compact stats */}
-            <div className="glass flex items-center justify-around rounded-xl px-4 py-3.5 mt-1">
-              <div className="text-center">
-                <div className="flex items-center gap-1 text-[9px] text-[#cc8888] mb-1 justify-center">
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-[#ff4444]" />
-                  Online
-                </div>
-                <span className="font-mono text-xl text-[#ffe0e0]"><Count /></span>
+            {/* Live counter */}
+            <div className="glass w-full rounded-xl px-4 py-4">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[10px] uppercase tracking-wider text-[#cc6666]">Members online now</span>
+                <span className="font-mono text-[10px] text-[#552222]">PV / LIVE</span>
               </div>
-              <div className="h-8 w-px bg-[#ff333318]" />
-              <div className="text-center">
-                <div className="text-[9px] text-[#6e4444] mb-1 uppercase tracking-wider">Storage</div>
-                <span className="font-mono text-xl text-[#ffe0e0]">84.7 TB</span>
+              <div className="flex items-end justify-between mb-2">
+                <span className="font-mono text-3xl text-[#ffe0e0]"><Count /></span>
+                <span className="text-[9px] uppercase tracking-widest text-[#ff6666] mb-1">active now</span>
               </div>
-              <div className="h-8 w-px bg-[#ff333318]" />
-              <div className="text-center">
-                <div className="text-[9px] text-[#6e4444] mb-1 uppercase tracking-wider">Latency</div>
-                <span className="font-mono text-xl text-[#ffe0e0]">31 ms</span>
+              <div className="h-0.5 overflow-hidden rounded-full bg-[#2a0000]">
+                <div className="progress-bar h-full rounded-full bg-gradient-to-r from-[#660000] via-[#cc2222] to-[#ff5555]" />
               </div>
             </div>
 
-            <div className="flex items-center gap-5 text-[9px] uppercase tracking-[.12em] text-[#6e5555]">
-              <span className="flex items-center gap-1.5"><ShieldCheck size={11} className="text-[#cc4444]" />End-to-end private</span>
-              <span className="flex items-center gap-1.5"><Zap size={11} className="text-[#cc4444]" />High speed</span>
+            <a href="#" className="w-full rounded-xl bg-gradient-to-r from-[#dd2222] to-[#880000] py-4 text-[13px] font-bold text-white flex items-center justify-center gap-3">
+              Enter Now — Free Access
+              <ArrowRight size={14} />
+            </a>
+
+            <p className="text-[10px] text-[#553333]">
+              Auto redirect in <Redirect /> · High Speed · Secure
+            </p>
+
+            <div className="flex items-center gap-5 text-[9px] uppercase tracking-[.12em] text-[#5a2222]">
+              <span className="flex items-center gap-1.5"><ShieldCheck size={10} className="text-[#882222]" />Anonymous</span>
+              <span className="flex items-center gap-1.5"><Lock size={10} className="text-[#882222]" />Encrypted</span>
+              <span className="flex items-center gap-1.5"><Zap size={10} className="text-[#882222]" />No Lag</span>
             </div>
           </div>
 
           {/* Desktop layout */}
-          <div className="hidden lg:grid lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-14">
+          <div className="hidden lg:grid lg:grid-cols-[1.2fr_.8fr] lg:items-center lg:gap-16">
             <div>
-              <div className="mb-6 flex items-center gap-3">
-                <span className="eyebrow">Private media network / 04.26</span>
-                <span className="h-px w-8 bg-[#7a2222]" />
+              <div className="mb-7 flex items-center gap-3">
+                <div className="flex items-center gap-2 rounded-full border border-[#ff222233] bg-[#1a0000] px-4 py-1.5">
+                  <span className="live-dot h-2 w-2 rounded-full bg-[#ff3333]" />
+                  <span className="text-[10px] uppercase tracking-[.18em] text-[#ff5555] font-semibold">Live Update</span>
+                </div>
+                <span className="rounded-full border border-[#ff000033] bg-[#1a0000] px-3 py-1 text-[10px] font-bold text-[#ff4444] tracking-widest">
+                  18+ Only
+                </span>
               </div>
-              <h1 className="text-[5.8rem] font-semibold leading-[.92] tracking-[-.06em]">
-                Your files.<br />
-                <span className="gradient-text">Always in reach.</span>
+
+              <h1 className="text-[5.2rem] font-bold leading-[.88] tracking-[-.06em]">
+                Exclusive.<br />
+                <span className="gradient-text">Uncensored.</span><br />
+                Private.
               </h1>
-              <p className="mt-7 max-w-md text-[14px] leading-7 text-[#aa9090]">
-                A private, high-speed place for the things worth keeping close.
-                Stream, share, and stay connected without the noise.
+
+              <p className="mt-7 max-w-md text-[14px] leading-7 text-[#aa8888]">
+                Premium adult content platform. Direct access to thousands of creators — no hidden fees, no delays, no censorship.
               </p>
+
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#" className="rounded-full bg-gradient-to-r from-[#ff4444] to-[#991b1b] px-5 py-3 text-[12px] font-semibold text-white hover:opacity-90 transition-opacity">
-                  Enter the network <ArrowRight size={13} className="ml-4 inline" />
+                <a href="#" className="rounded-full bg-gradient-to-r from-[#dd2222] to-[#880000] px-6 py-3.5 text-[12px] font-bold text-white hover:opacity-90 transition-opacity flex items-center gap-3">
+                  Enter Now — Free Access
+                  <ArrowRight size={13} />
                 </a>
-                <a href="#" className="rounded-full border border-[#cc333333] px-5 py-3 text-[12px] text-[#ffcccc] hover:border-[#cc3333aa] transition-colors">
-                  See how it works
+                <a href="#" className="rounded-full border border-[#cc222233] px-6 py-3.5 text-[12px] text-[#ffbbbb] hover:border-[#cc2222aa] transition-colors">
+                  Browse Creators
                 </a>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[.14em] text-[#6e5555]">
-                <span className="flex items-center gap-2"><ShieldCheck size={12} className="text-[#cc4444]" />End-to-end private</span>
-                <span className="flex items-center gap-2"><Zap size={12} className="text-[#cc4444]" />High speed connection</span>
+
+              <p className="mt-4 text-[10px] text-[#553333]">
+                Auto redirect in <Redirect /> · Secure Connection · No Registration Needed
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-6 text-[10px] uppercase tracking-[.14em] text-[#5a2222]">
+                <span className="flex items-center gap-2"><ShieldCheck size={12} className="text-[#aa2222]" />100% Anonymous</span>
+                <span className="flex items-center gap-2"><Lock size={12} className="text-[#aa2222]" />End-to-end Encrypted</span>
+                <span className="flex items-center gap-2"><Zap size={12} className="text-[#aa2222]" />Zero Buffering</span>
               </div>
             </div>
 
-            {/* Desktop card */}
+            {/* Right card */}
             <div className="relative">
-              <div className="glass relative overflow-hidden rounded-2xl p-5 shadow-2xl shadow-[#0009]">
-                <div className="flex items-center justify-between border-b border-[#ff333312] pb-4">
-                  <span className="flex items-center gap-2 text-[11px] text-[#cc8888]">
-                    <span className="live-dot h-2 w-2 rounded-full bg-[#ff4444]" />
-                    Live network pulse
+              <div className="glass relative overflow-hidden rounded-2xl p-5 shadow-2xl shadow-[#00000099]">
+                <div className="flex items-center justify-between border-b border-[#ff111115] pb-4">
+                  <span className="flex items-center gap-2 text-[11px] text-[#cc7777]">
+                    <span className="live-dot h-2 w-2 rounded-full bg-[#ff3333]" />
+                    Live Portal Status
                   </span>
-                  <span className="font-mono text-[10px] text-[#6e4444]">MS / 9F2A</span>
+                  <span className="font-mono text-[10px] text-[#663333]">PV / 4F9B</span>
                 </div>
-                <div className="py-7">
-                  <div className="mb-3 flex items-end justify-between">
-                    <span className="font-mono text-5xl tracking-tight"><Count /></span>
-                    <span className="mb-1 text-[10px] uppercase tracking-[.14em] text-[#ff7070]">people online</span>
+
+                <div className="py-6">
+                  <div className="mb-2 flex items-end justify-between">
+                    <span className="font-mono text-5xl tracking-tight text-[#ffe0e0]"><Count /></span>
+                    <span className="mb-1 text-[9px] uppercase tracking-[.14em] text-[#ff6666]">online now</span>
                   </div>
-                  <div className="h-1 overflow-hidden rounded-full bg-[#2a0808]">
-                    <div className="progress-bar h-full rounded-full bg-gradient-to-r from-[#7a1515] via-[#dd3333] to-[#ff7070]" />
+                  <div className="h-1 overflow-hidden rounded-full bg-[#250000]">
+                    <div className="progress-bar h-full rounded-full bg-gradient-to-r from-[#660000] via-[#cc2222] to-[#ff5555]" />
                   </div>
                 </div>
+
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-xl border border-[#ff222219] bg-[#100404aa] p-4">
-                    <Cloud size={16} className="mb-6 text-[#cc5555]" />
-                    <div className="text-lg text-[#ffe0e0]">84.7 TB</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#6e4444]">in orbit</div>
+                  <div className="rounded-xl border border-[#ff111115] bg-[#110000aa] p-4">
+                    <Users size={15} className="mb-5 text-[#cc4444]" />
+                    <div className="text-lg text-[#ffe0e0]">24,800+</div>
+                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#663333]">creators</div>
                   </div>
-                  <div className="rounded-xl border border-[#ff222219] bg-[#100404aa] p-4">
-                    <Globe2 size={16} className="mb-6 text-[#cc5555]" />
-                    <div className="text-lg text-[#ffe0e0]">31 ms</div>
-                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#6e4444]">global latency</div>
+                  <div className="rounded-xl border border-[#ff111115] bg-[#110000aa] p-4">
+                    <Eye size={15} className="mb-5 text-[#cc4444]" />
+                    <div className="text-lg text-[#ffe0e0]">HD / 4K</div>
+                    <div className="mt-1 text-[10px] uppercase tracking-widest text-[#663333]">quality</div>
                   </div>
                 </div>
+
+                <a href="#" className="mt-4 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#cc1111] to-[#770000] px-4 py-3.5 text-[12px] font-bold text-white">
+                  Click to Continue
+                  <ArrowRight size={14} />
+                </a>
               </div>
+
               <div className="absolute -bottom-4 -left-4 glass rounded-xl px-4 py-3 text-[10px]">
-                <span className="mr-2 font-semibold text-[#ff4444]">LIVE UPDATE</span>
-                <span className="text-[#cc9999]">New drop from Tokyo relay</span>
+                <span className="mr-2 font-bold text-[#ff3333]">LIVE UPDATE</span>
+                <span className="text-[#cc8888]">New creator just went live</span>
               </div>
             </div>
           </div>
@@ -169,10 +199,10 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-20 flex items-center justify-between px-5 pb-4 pt-2 text-[9px] uppercase tracking-[.13em] text-[#5a3535] lg:px-12 lg:pb-5 lg:text-[10px]">
-        <span className="font-semibold text-[#aa6666]">MEDIA<span className="text-[#ff4444]">SHARE</span></span>
-        <span className="hidden sm:block">High Speed Connection · Secure Portal</span>
-        <span className="text-[#ff5555]">● All systems operational</span>
+      <footer className="relative z-20 flex items-center justify-between px-5 pb-4 pt-2 text-[9px] uppercase tracking-[.12em] text-[#4a2222] lg:px-12 lg:pb-5 lg:text-[10px]">
+        <span className="font-bold text-[#884444]">PRIV<span className="text-[#ff3333]">VAULT</span></span>
+        <span className="hidden sm:block">High Speed Connection · Secure Portal · 18+ Only</span>
+        <span className="text-[#ff4444]">● Connection Ready</span>
       </footer>
     </main>
   );
